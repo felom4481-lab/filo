@@ -1,5 +1,4 @@
-
-
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
@@ -154,6 +153,7 @@
       font-size: 0.92rem;
       font-weight: 600;
       transition: all 0.15s;
+      user-select: none;
     }
 
     .addon-option.selected {
@@ -364,7 +364,6 @@
       cursor: not-allowed;
     }
 
-    /* Success Invoice Screen */
     .success-card {
       display: none;
       background: var(--surface);
@@ -447,7 +446,6 @@
       cursor: pointer;
     }
 
-    /* Admin Modal & Panel */
     .modal-overlay {
       display: none;
       position: fixed;
@@ -534,7 +532,6 @@
   </header>
 
   <div class="container">
-    <!-- Customer Ordering View -->
     <div id="orderView">
       <div class="menu-list" id="menuContainer"></div>
 
@@ -559,7 +556,6 @@
       </div>
     </div>
 
-    <!-- Success View -->
     <div id="successView" class="success-card">
       <div class="check-circle">
         <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
@@ -574,7 +570,6 @@
       <button class="new-order-btn" onclick="resetOrder()">طلب جديد</button>
     </div>
 
-    <!-- Admin Panel View -->
     <div id="adminView" class="admin-panel">
       <div class="admin-top">
         <h2>الطلبات الواردة</h2>
@@ -587,7 +582,6 @@
     </div>
   </div>
 
-  <!-- Password Modal -->
   <div id="passModal" class="modal-overlay">
     <div class="modal-box">
       <h3>دخول الإدارة</h3>
@@ -693,7 +687,7 @@
                 const disabled = !addon.exclusive && isSadaSelected;
                 return `
                   <div class="addon-option ${selected ? 'selected' : ''} ${disabled ? 'disabled' : ''}"
-                       onclick="toggleAddon('${item.id}', '${addon.id}', event)">
+                       data-item="${item.id}" data-addon="${addon.id}">
                     <span>${addon.label}</span>
                     ${addon.price > 0 ? `<span class="addon-extra">+${addon.price} ج.م</span>` : ''}
                   </div>
@@ -704,7 +698,7 @@
         }
 
         card.innerHTML = `
-          <div class="menu-header" onclick="toggleCard('${item.id}')">
+          <div class="menu-header" data-card="${item.id}">
             <div class="menu-title-wrap">
               <span class="menu-title">${item.name}</span>
               ${item.badge ? `<span class="badge-dorina">${item.badge}</span>` : ''}
@@ -715,11 +709,11 @@
             ${addonsHTML}
             <div class="controls-row">
               <div class="qty-box">
-                <button class="qty-btn" onclick="changeQty('${item.id}', -1, event)">-</button>
+                <button type="button" class="qty-btn" data-qty-item="${item.id}" data-delta="-1">-</button>
                 <span class="qty-val">${state.qty}</span>
-                <button class="qty-btn" onclick="changeQty('${item.id}', 1, event)">+</button>
+                <button type="button" class="qty-btn" data-qty-item="${item.id}" data-delta="1">+</button>
               </div>
-              <button class="add-btn" onclick="addToCart('${item.id}', event)">
+              <button type="button" class="add-btn" data-add-item="${item.id}">
                 إضافة (${unitPrice * state.qty} ج.م)
               </button>
             </div>
@@ -730,16 +724,44 @@
       });
     }
 
-    function toggleCard(id) {
-      activeCardId = (activeCardId === id) ? null : id;
-      renderMenu();
-    }
+    document.getElementById('menuContainer').addEventListener('click', (e) => {
+      const header = e.target.closest('.menu-header');
+      if (header) {
+        const id = header.getAttribute('data-card');
+        activeCardId = (activeCardId === id) ? null : id;
+        renderMenu();
+        return;
+      }
 
-    function toggleAddon(itemId, addonId, e) {
-      e.stopPropagation();
+      const addonEl = e.target.closest('.addon-option');
+      if (addonEl && !addonEl.classList.contains('disabled')) {
+        const itemId = addonEl.getAttribute('data-item');
+        const addonId = addonEl.getAttribute('data-addon');
+        toggleAddon(itemId, addonId);
+        return;
+      }
+
+      const qtyBtn = e.target.closest('.qty-btn');
+      if (qtyBtn) {
+        const itemId = qtyBtn.getAttribute('data-qty-item');
+        const delta = Number(qtyBtn.getAttribute('data-delta'));
+        changeQty(itemId, delta);
+        return;
+      }
+
+      const addBtn = e.target.closest('.add-btn');
+      if (addBtn) {
+        const itemId = addBtn.getAttribute('data-add-item');
+        addToCart(itemId);
+        return;
+      }
+    });
+
+    function toggleAddon(itemId, addonId) {
       const item = MENU_ITEMS.find(i => i.id === itemId);
       const state = itemStates[itemId];
       const addon = item.addons.find(a => a.id === addonId);
+      if (!item || !state || !addon) return;
 
       if (addon.exclusive) {
         state.selectedAddons = ['sada'];
@@ -757,17 +779,17 @@
       renderMenu();
     }
 
-    function changeQty(itemId, delta, e) {
-      e.stopPropagation();
+    function changeQty(itemId, delta) {
       const state = itemStates[itemId];
+      if (!state) return;
       state.qty = Math.max(1, state.qty + delta);
       renderMenu();
     }
 
-    function addToCart(itemId, e) {
-      e.stopPropagation();
+    function addToCart(itemId) {
       const item = MENU_ITEMS.find(i => i.id === itemId);
       const state = itemStates[itemId];
+      if (!item || !state) return;
 
       const addonLabels = state.selectedAddons.map(aid => {
         const found = item.addons.find(a => a.id === aid);
@@ -827,7 +849,7 @@
             </div>
             <div class="cart-item-actions">
               <span class="cart-item-price">${c.totalPrice} ج.م</span>
-              <button class="remove-btn" onclick="removeCartItem(${c.id})">حذف</button>
+              <button type="button" class="remove-btn" onclick="removeCartItem(${c.id})">حذف</button>
             </div>
           </div>
         `;
@@ -906,7 +928,6 @@
       renderCart();
     }
 
-    // Secret Double-Click Admin Access
     let lastTap = 0;
     const brandTitle = document.getElementById('brandTitle');
     brandTitle.addEventListener('dblclick', openPassModal);
