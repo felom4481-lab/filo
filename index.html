@@ -3,375 +3,283 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>عم منصور - طلبات وإدارة</title>
+  <title>عم منصور</title>
   <style>
-    :root {
-      --bg: #faf6f0;
-      --card: #ffffff;
-      --ink: #221c18;
-      --muted: #6c625b;
-      --accent: #b84a14;
-      --accent-dark: #8f3509;
-      --border: #e6ddd2;
-      --ok: #1f7a43;
-    }
-
     * {
       box-sizing: border-box;
-      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+      font-family: Tahoma, Arial, sans-serif;
     }
 
     body {
       margin: 0;
-      background: var(--bg);
-      color: var(--ink);
-      line-height: 1.5;
+      background: #f4f1ea;
+      color: #222;
     }
 
-    header {
-      background: var(--card);
-      border-bottom: 1px solid var(--border);
-      padding: 16px 20px;
+    .topbar {
+      background: #fff;
+      border-bottom: 2px solid #d9cfc1;
+      padding: 12px 16px;
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      position: sticky;
-      top: 0;
-      z-index: 10;
+      gap: 10px;
+      flex-wrap: wrap;
     }
 
     .brand {
-      font-size: 1.5rem;
-      font-weight: 800;
-      color: var(--accent);
+      font-size: 22px;
+      font-weight: bold;
+      color: #a83800;
       cursor: pointer;
       user-select: none;
-      padding: 4px 8px;
-      border-radius: 8px;
     }
 
-    .brand:hover {
-      background: #fdf0e6;
+    .status {
+      font-size: 13px;
+      background: #eee7dc;
+      padding: 5px 10px;
+      border-radius: 6px;
     }
 
-    .status-pill {
-      font-size: 0.85rem;
-      padding: 6px 12px;
-      border-radius: 999px;
-      background: #f3ede6;
-      color: var(--muted);
-    }
-
-    .container {
-      max-width: 1100px;
-      margin: 24px auto;
-      padding: 0 16px 48px;
+    .wrap {
+      max-width: 1000px;
+      margin: 16px auto;
+      padding: 0 12px 36px;
       display: grid;
-      grid-template-columns: 1.4fr 1fr;
-      gap: 20px;
+      grid-template-columns: 1.3fr 0.9fr;
+      gap: 14px;
     }
 
-    @media (max-width: 820px) {
-      .container {
+    @media (max-width: 760px) {
+      .wrap {
         grid-template-columns: 1fr;
       }
     }
 
-    .panel {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 18px;
+    .box {
+      background: #fff;
+      border: 1px solid #dcd2c5;
+      border-radius: 8px;
+      padding: 14px;
     }
 
-    h2 {
-      margin: 0 0 14px;
-      font-size: 1.15rem;
+    .box h3 {
+      margin: 0 0 10px;
+      font-size: 16px;
+      border-bottom: 1px solid #eee6da;
+      padding-bottom: 6px;
     }
 
-    .menu-grid {
+    .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
-      gap: 12px;
-    }
-
-    .item-card {
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
+      grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
       gap: 10px;
-      background: #fffdfb;
     }
 
-    .item-name {
-      font-weight: 700;
-      font-size: 1rem;
+    .card {
+      border: 1px solid #e2d9cc;
+      border-radius: 8px;
+      padding: 10px;
+      background: #fcfaf7;
+      text-align: center;
     }
 
-    .item-price {
-      color: var(--muted);
-      font-size: 0.9rem;
+    .name {
+      font-weight: bold;
+      font-size: 15px;
+      margin-bottom: 4px;
     }
 
-    .qty-row {
+    .price {
+      color: #666;
+      font-size: 13px;
+      margin-bottom: 8px;
+    }
+
+    .controls {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 8px;
+      justify-content: center;
+      gap: 10px;
     }
 
     button {
-      border: none;
-      border-radius: 8px;
-      padding: 8px 12px;
-      font-weight: 700;
       cursor: pointer;
+      border: 1px solid #c9beae;
+      background: #f5efe6;
+      color: #222;
+      border-radius: 6px;
+      padding: 6px 11px;
+      font-weight: bold;
       touch-action: manipulation;
     }
 
-    .btn-qty {
-      background: #efe7dd;
-      color: var(--ink);
-      min-width: 36px;
-      font-size: 1rem;
-    }
-
-    .btn-primary {
-      background: var(--accent);
+    .btn-send {
+      width: 100%;
+      background: #a83800;
       color: #fff;
+      border-color: #a83800;
+      padding: 10px;
+      font-size: 15px;
+      margin-top: 8px;
+    }
+
+    .btn-del {
+      background: #ffe5e5;
+      border-color: #e5a9a9;
+      color: #900;
+      padding: 4px 9px;
+      font-size: 12px;
+    }
+
+    input {
       width: 100%;
-      padding: 12px;
-      font-size: 1rem;
-      margin-top: 12px;
+      padding: 8px 10px;
+      border: 1px solid #cbbda9;
+      border-radius: 6px;
+      margin-bottom: 8px;
+      font-size: 14px;
     }
 
-    .btn-primary:hover {
-      background: var(--accent-dark);
-    }
-
-    .btn-secondary {
-      background: #ece5dc;
-      color: var(--ink);
-    }
-
-    .btn-danger {
-      background: #fde8e8;
-      color: #9b1c1c;
-      padding: 6px 10px;
-      font-size: 0.85rem;
-    }
-
-    input[type="text"],
-    input[type="password"] {
-      width: 100%;
-      padding: 10px 12px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      font-size: 0.95rem;
-      margin-bottom: 10px;
-    }
-
-    .cart-list {
+    .cart-items {
       list-style: none;
       padding: 0;
-      margin: 0 0 12px;
+      margin: 0 0 10px;
     }
 
-    .cart-list li {
+    .cart-items li {
       display: flex;
       justify-content: space-between;
-      padding: 6px 0;
-      border-bottom: 1px dashed var(--border);
-      font-size: 0.95rem;
+      padding: 5px 0;
+      border-bottom: 1px dashed #e5ddd0;
+      font-size: 14px;
     }
 
     .msg {
-      margin-top: 10px;
-      font-size: 0.9rem;
-      font-weight: 600;
-      color: var(--ok);
-      min-height: 22px;
+      margin-top: 8px;
+      font-size: 13px;
+      font-weight: bold;
+      color: #166534;
     }
 
     .err {
       color: #b91c1c;
     }
 
-    .admin-box {
+    .admin-section {
       grid-column: 1 / -1;
       display: none;
     }
 
-    .admin-box.visible {
+    .admin-section.show {
       display: block;
     }
 
-    .admin-header {
+    .summary-row {
       display: flex;
       flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
       margin-bottom: 14px;
     }
 
-    .totals-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
-      gap: 10px;
-      margin-bottom: 18px;
+    .summary-chip {
+      background: #f7f2ea;
+      border: 1px solid #dfd5c7;
+      border-radius: 6px;
+      padding: 7px 11px;
+      font-size: 14px;
+      font-weight: bold;
     }
 
-    .total-card {
-      background: #faf6f0;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 12px;
-    }
-
-    .total-card .label {
-      font-size: 0.85rem;
-      color: var(--muted);
-    }
-
-    .total-card .num {
-      font-size: 1.35rem;
-      font-weight: 800;
-      color: var(--accent);
-    }
-
-    .orders-list {
-      display: grid;
-      gap: 12px;
-    }
-
-    .order-card {
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px;
-      background: #fffdfb;
-    }
-
-    .order-top {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 8px;
+    .order-item {
+      border: 1px solid #e3dacd;
+      border-radius: 7px;
+      padding: 10px;
       margin-bottom: 8px;
-      font-weight: 700;
+      background: #fcfaf7;
     }
 
-    .order-time {
-      font-size: 0.82rem;
-      color: var(--muted);
-      font-weight: 400;
-    }
-
-    .order-items {
-      margin: 0;
-      padding-right: 18px;
-      font-size: 0.92rem;
-    }
-
-    .modal-backdrop {
+    .modal {
       position: fixed;
       inset: 0;
       background: rgba(0, 0, 0, 0.45);
       display: none;
       align-items: center;
       justify-content: center;
+      padding: 14px;
+      z-index: 50;
+    }
+
+    .modal.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: #fff;
       padding: 16px;
-      z-index: 30;
-    }
-
-    .modal-backdrop.open {
-      display: flex;
-    }
-
-    .modal-card {
-      background: var(--card);
-      border-radius: 14px;
-      padding: 20px;
+      border-radius: 8px;
       width: 100%;
-      max-width: 360px;
-      border: 1px solid var(--border);
-    }
-
-    .modal-actions {
-      display: flex;
-      gap: 8px;
-      justify-content: flex-end;
-      margin-top: 8px;
+      max-width: 320px;
     }
   </style>
 </head>
 <body>
-  <header>
-    <div id="brandTitle" class="brand" title="اضغط مرتين لفتح لوحة الإدارة">عم منصور</div>
-    <div id="connStatus" class="status-pill">جاري الاتصال بقاعدة البيانات...</div>
-  </header>
+  <div class="topbar">
+    <div id="brandBtn" class="brand" title="اضغط مرتين لفتح الإدارة">عم منصور</div>
+    <div id="statusBadge" class="status">جاري الاتصال...</div>
+  </div>
 
-  <main class="container">
-    <section class="panel">
-      <h2>المنيو</h2>
-      <div id="menuGrid" class="menu-grid"></div>
-    </section>
+  <div class="wrap">
+    <div class="box">
+      <h3>المنيو</h3>
+      <div id="menuContainer" class="grid"></div>
+    </div>
 
-    <section class="panel">
-      <h2>سلة الطلب</h2>
-      <ul id="cartList" class="cart-list"></ul>
-      <div id="cartTotalRow" style="display:flex; justify-content:space-between; font-weight:800; margin-bottom:12px;">
-        <span>الإجمالي</span>
-        <span id="cartTotal">0 ج</span>
+    <div class="box">
+      <h3>الطلب</h3>
+      <ul id="cartContainer" class="cart-items"></ul>
+      <div style="display:flex; justify-content:space-between; font-weight:bold; margin-bottom:10px;">
+        <span>الإجمالي:</span>
+        <span id="totalText">0 ج</span>
       </div>
+      <input id="nameInput" type="text" placeholder="اسم العميل" />
+      <button id="sendBtn" class="btn-send" type="button">إرسال الطلب</button>
+      <div id="statusMsg" class="msg"></div>
+    </div>
 
-      <label for="customerName" style="display:block; font-size:0.9rem; margin-bottom:4px;">اسم العميل</label>
-      <input id="customerName" type="text" placeholder="اكتب اسمك هنا" />
-
-      <button id="submitOrderBtn" class="btn-primary" type="button">تأكيد الطلب</button>
-      <div id="orderMsg" class="msg"></div>
-    </section>
-
-    <section id="adminPanel" class="panel admin-box">
-      <div class="admin-header">
-        <h2>لوحة الإدارة — الطلبات المباشرة</h2>
-        <div style="display:flex; gap:8px;">
-          <button id="clearAllBtn" class="btn-danger" type="button">حذف كل الطلبات</button>
-          <button id="closeAdminBtn" class="btn-secondary" type="button">إغلاق اللوحة</button>
+    <div id="adminBox" class="box admin-section">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
+        <h3 style="margin:0; border:none; padding:0;">إدارة الطلبات</h3>
+        <div style="display:flex; gap:6px;">
+          <button id="clearOrdersBtn" class="btn-del" type="button">مسح الكل</button>
+          <button id="hideAdminBtn" type="button">إغلاق</button>
         </div>
       </div>
 
-      <h3 style="margin:0 0 10px; font-size:1rem;">إجمالي الأصناف المطلوبة</h3>
-      <div id="totalsGrid" class="totals-grid"></div>
+      <div id="summaryRow" class="summary-row"></div>
+      <div id="ordersContainer"></div>
+    </div>
+  </div>
 
-      <h3 style="margin:0 0 10px; font-size:1rem;">قائمة الطلبات</h3>
-      <div id="ordersList" class="orders-list"></div>
-    </section>
-  </main>
-
-  <div id="passModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="passTitle">
-    <div class="modal-card">
-      <h2 id="passTitle">دخول لوحة الإدارة</h2>
-      <input id="passInput" type="password" placeholder="أدخل الرمز السري" />
-      <div id="passError" class="msg err"></div>
-      <div class="modal-actions">
-        <button id="cancelPassBtn" class="btn-secondary" type="button">إلغاء</button>
-        <button id="confirmPassBtn" class="btn-primary" style="width:auto; margin-top:0;" type="button">دخول</button>
+  <div id="authModal" class="modal">
+    <div class="modal-box">
+      <h3 style="margin:0 0 10px;">كود الإدارة</h3>
+      <input id="codeInput" type="password" placeholder="أدخل الكود" />
+      <div id="codeErr" class="msg err"></div>
+      <div style="display:flex; justify-content:flex-end; gap:6px; margin-top:6px;">
+        <button id="cancelCodeBtn" type="button">إلغاء</button>
+        <button id="okCodeBtn" type="button">تأكيد</button>
       </div>
     </div>
   </div>
 
   <script>
     const FIREBASE_DB_URL = 'https://mansor-bd160-default-rtdb.firebaseio.com';
-    const ORDERS_ENDPOINT = `${FIREBASE_DB_URL}/orders.json`;
-    const ADMIN_PASSCODE = '1234';
+    const ORDERS_URL = `${FIREBASE_DB_URL}/orders.json`;
+    const ADMIN_CODE = '1234';
 
-    const MENU_ITEMS = [
+    const ITEMS = [
       { id: 'foul', name: 'فول', price: 15 },
       { id: 'tamiyya', name: 'طعمية', price: 10 },
       { id: 'chips', name: 'شيبسي', price: 10 },
@@ -380,154 +288,136 @@
     ];
 
     const cart = {};
-    let latestOrders = [];
-    let isAdminUnlocked = false;
-    let eventSourceRef = null;
+    let ordersList = [];
+    let adminOpen = false;
+    let stream = null;
 
-    const menuGrid = document.getElementById('menuGrid');
-    const cartList = document.getElementById('cartList');
-    const cartTotal = document.getElementById('cartTotal');
-    const customerNameInput = document.getElementById('customerName');
-    const submitOrderBtn = document.getElementById('submitOrderBtn');
-    const orderMsg = document.getElementById('orderMsg');
-    const connStatus = document.getElementById('connStatus');
+    const menuContainer = document.getElementById('menuContainer');
+    const cartContainer = document.getElementById('cartContainer');
+    const totalText = document.getElementById('totalText');
+    const nameInput = document.getElementById('nameInput');
+    const sendBtn = document.getElementById('sendBtn');
+    const statusMsg = document.getElementById('statusMsg');
+    const statusBadge = document.getElementById('statusBadge');
 
-    const brandTitle = document.getElementById('brandTitle');
-    const passModal = document.getElementById('passModal');
-    const passInput = document.getElementById('passInput');
-    const passError = document.getElementById('passError');
-    const cancelPassBtn = document.getElementById('cancelPassBtn');
-    const confirmPassBtn = document.getElementById('confirmPassBtn');
+    const brandBtn = document.getElementById('brandBtn');
+    const authModal = document.getElementById('authModal');
+    const codeInput = document.getElementById('codeInput');
+    const codeErr = document.getElementById('codeErr');
+    const cancelCodeBtn = document.getElementById('cancelCodeBtn');
+    const okCodeBtn = document.getElementById('okCodeBtn');
 
-    const adminPanel = document.getElementById('adminPanel');
-    const totalsGrid = document.getElementById('totalsGrid');
-    const ordersList = document.getElementById('ordersList');
-    const closeAdminBtn = document.getElementById('closeAdminBtn');
-    const clearAllBtn = document.getElementById('clearAllBtn');
+    const adminBox = document.getElementById('adminBox');
+    const summaryRow = document.getElementById('summaryRow');
+    const ordersContainer = document.getElementById('ordersContainer');
+    const hideAdminBtn = document.getElementById('hideAdminBtn');
+    const clearOrdersBtn = document.getElementById('clearOrdersBtn');
 
-    function renderMenu() {
-      menuGrid.innerHTML = '';
-      MENU_ITEMS.forEach((item) => {
+    function drawMenu() {
+      menuContainer.innerHTML = '';
+      ITEMS.forEach((item) => {
         const qty = cart[item.id] || 0;
-        const card = document.createElement('div');
-        card.className = 'item-card';
-        card.innerHTML = `
-          <div>
-            <div class="item-name">${item.name}</div>
-            <div class="item-price">${item.price} ج</div>
-          </div>
-          <div class="qty-row">
-            <button class="btn-qty" type="button" aria-label="إنقاص ${item.name}">-</button>
-            <strong id="qty-${item.id}">${qty}</strong>
-            <button class="btn-qty" type="button" aria-label="زيادة ${item.name}">+</button>
+        const div = document.createElement('div');
+        div.className = 'card';
+        div.innerHTML = `
+          <div class="name">${item.name}</div>
+          <div class="price">${item.price} ج</div>
+          <div class="controls">
+            <button type="button">-</button>
+            <span>${qty}</span>
+            <button type="button">+</button>
           </div>
         `;
-        const [minusBtn, plusBtn] = card.querySelectorAll('button');
-        minusBtn.addEventListener('click', () => changeQty(item.id, -1));
-        plusBtn.addEventListener('click', () => changeQty(item.id, 1));
-        menuGrid.appendChild(card);
+        const [minus, plus] = div.querySelectorAll('button');
+        minus.onclick = () => updateCart(item.id, -1);
+        plus.onclick = () => updateCart(item.id, 1);
+        menuContainer.appendChild(div);
       });
     }
 
-    function changeQty(id, delta) {
-      const next = Math.max(0, (cart[id] || 0) + delta);
-      if (next === 0) {
-        delete cart[id];
-      } else {
-        cart[id] = next;
-      }
-      renderMenu();
-      renderCart();
+    function updateCart(id, diff) {
+      const next = Math.max(0, (cart[id] || 0) + diff);
+      if (next === 0) delete cart[id];
+      else cart[id] = next;
+      drawMenu();
+      drawCart();
     }
 
-    function renderCart() {
-      cartList.innerHTML = '';
-      let total = 0;
+    function drawCart() {
+      cartContainer.innerHTML = '';
+      let sum = 0;
       const entries = Object.entries(cart);
-
       if (!entries.length) {
-        cartList.innerHTML = '<li style="color:var(--muted);">السلة فارغة</li>';
-        cartTotal.textContent = '0 ج';
+        cartContainer.innerHTML = '<li style="color:#777;">لا توجد أصناف مختارة</li>';
+        totalText.textContent = '0 ج';
         return;
       }
-
       entries.forEach(([id, qty]) => {
-        const item = MENU_ITEMS.find((m) => m.id === id);
+        const item = ITEMS.find((x) => x.id === id);
         if (!item) return;
-        const lineTotal = item.price * qty;
-        total += lineTotal;
+        const line = item.price * qty;
+        sum += line;
         const li = document.createElement('li');
-        li.innerHTML = `<span>${item.name} × ${qty}</span><span>${lineTotal} ج</span>`;
-        cartList.appendChild(li);
+        li.innerHTML = `<span>${item.name} × ${qty}</span><span>${line} ج</span>`;
+        cartContainer.appendChild(li);
       });
-
-      cartTotal.textContent = `${total} ج`;
+      totalText.textContent = `${sum} ج`;
     }
 
-    async function submitOrder() {
-      orderMsg.classList.remove('err');
-      const customerName = customerNameInput.value.trim();
-      const selectedItems = Object.entries(cart)
-        .filter(([, qty]) => qty > 0)
+    async function sendOrder() {
+      statusMsg.classList.remove('err');
+      const customerName = nameInput.value.trim();
+      const chosen = Object.entries(cart)
+        .filter(([, q]) => q > 0)
         .map(([id, qty]) => {
-          const item = MENU_ITEMS.find((m) => m.id === id);
-          return {
-            id,
-            name: item ? item.name : id,
-            price: item ? item.price : 0,
-            qty
-          };
+          const item = ITEMS.find((x) => x.id === id);
+          return { id, name: item ? item.name : id, price: item ? item.price : 0, qty };
         });
 
-      if (!selectedItems.length) {
-        orderMsg.textContent = 'اختر صنفاً واحداً على الأقل أولاً.';
-        orderMsg.classList.add('err');
+      if (!chosen.length) {
+        statusMsg.textContent = 'اختر صنفاً أولاً.';
+        statusMsg.classList.add('err');
         return;
       }
-
       if (!customerName) {
-        orderMsg.textContent = 'من فضلك اكتب اسم العميل.';
-        orderMsg.classList.add('err');
+        statusMsg.textContent = 'اكتب اسم العميل.';
+        statusMsg.classList.add('err');
         return;
       }
 
-      const total = selectedItems.reduce((sum, x) => sum + x.price * x.qty, 0);
-      const payload = {
-        customerName,
-        items: selectedItems,
-        total,
-        createdAt: Date.now()
-      };
-
-      submitOrderBtn.disabled = true;
+      const total = chosen.reduce((acc, x) => acc + x.price * x.qty, 0);
+      sendBtn.disabled = true;
       try {
-        const res = await fetch(ORDERS_ENDPOINT, {
+        const res = await fetch(ORDERS_URL, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload)
+          body: JSON.stringify({
+            customerName,
+            items: chosen,
+            total,
+            createdAt: Date.now()
+          })
         });
-        if (!res.ok) {
-          throw new Error(`HTTP ${res.status}`);
-        }
+        if (!res.ok) throw new Error('failed');
         Object.keys(cart).forEach((k) => delete cart[k]);
-        customerNameInput.value = '';
-        renderMenu();
-        renderCart();
-        orderMsg.textContent = 'تم إرسال الطلب بنجاح.';
-        await fetchOrdersOnce();
-      } catch (err) {
-        orderMsg.textContent = 'تعذر إرسال الطلب، تحقق من الاتصال أو قواعد Firebase.';
-        orderMsg.classList.add('err');
+        nameInput.value = '';
+        drawMenu();
+        drawCart();
+        statusMsg.textContent = 'تم إرسال الطلب.';
+        await loadOrders();
+      } catch (_) {
+        statusMsg.textContent = 'حدث خطأ أثناء الإرسال.';
+        statusMsg.classList.add('err');
       } finally {
-        submitOrderBtn.disabled = false;
+        sendBtn.disabled = false;
       }
     }
 
-    function normalizeOrders(rawData) {
-      if (!rawData || typeof rawData !== 'object') return [];
-      return Object.entries(rawData)
-        .map(([key, val]) => ({
-          id: key,
+    function parseOrders(raw) {
+      if (!raw || typeof raw !== 'object') return [];
+      return Object.entries(raw)
+        .map(([id, val]) => ({
+          id,
           customerName: (val && val.customerName) || 'بدون اسم',
           items: Array.isArray(val && val.items) ? val.items : [],
           total: Number(val && val.total) || 0,
@@ -536,162 +426,134 @@
         .sort((a, b) => b.createdAt - a.createdAt);
     }
 
-    async function fetchOrdersOnce() {
+    async function loadOrders() {
       try {
-        const res = await fetch(ORDERS_ENDPOINT);
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const res = await fetch(ORDERS_URL);
+        if (!res.ok) throw new Error('err');
         const data = await res.json();
-        latestOrders = normalizeOrders(data);
-        connStatus.textContent = 'متصل بقاعدة البيانات';
-        if (isAdminUnlocked) renderAdmin();
-      } catch (err) {
-        connStatus.textContent = 'تعذر الاتصال بقاعدة البيانات';
+        ordersList = parseOrders(data);
+        statusBadge.textContent = 'متصل';
+        if (adminOpen) drawAdmin();
+      } catch (_) {
+        statusBadge.textContent = 'غير متصل';
       }
     }
 
-    function startRealtimeStream() {
-      fetchOrdersOnce();
-      if (eventSourceRef) {
-        eventSourceRef.close();
-      }
+    function initSync() {
+      loadOrders();
+      if (stream) stream.close();
       try {
-        const es = new EventSource(ORDERS_ENDPOINT);
-        eventSourceRef = es;
-        es.addEventListener('put', (event) => {
+        stream = new EventSource(ORDERS_URL);
+        stream.addEventListener('put', (e) => {
           try {
-            const parsed = JSON.parse(event.data);
+            const parsed = JSON.parse(e.data);
             if (parsed.path === '/') {
-              latestOrders = normalizeOrders(parsed.data);
+              ordersList = parseOrders(parsed.data);
+              statusBadge.textContent = 'متصل مباشر';
+              if (adminOpen) drawAdmin();
             } else {
-              fetchOrdersOnce();
-              return;
+              loadOrders();
             }
-            connStatus.textContent = 'مزامنة مباشرة نشطة';
-            if (isAdminUnlocked) renderAdmin();
           } catch (_) {}
         });
-        es.addEventListener('patch', () => {
-          fetchOrdersOnce();
-        });
-        es.onerror = () => {
-          connStatus.textContent = 'تحديث دوري نشط';
-        };
+        stream.addEventListener('patch', () => loadOrders());
       } catch (_) {}
-
-      setInterval(fetchOrdersOnce, 5000);
+      setInterval(loadOrders, 5000);
     }
 
-    function renderAdmin() {
-      const counts = {};
-      MENU_ITEMS.forEach((item) => {
-        counts[item.id] = { name: item.name, qty: 0 };
+    function drawAdmin() {
+      const totals = {};
+      ITEMS.forEach((it) => {
+        totals[it.id] = { name: it.name, count: 0 };
       });
-
-      latestOrders.forEach((order) => {
-        order.items.forEach((it) => {
-          const qty = Number(it.qty) || 0;
-          if (counts[it.id]) {
-            counts[it.id].qty += qty;
-          } else {
-            const key = it.id || it.name;
-            if (!counts[key]) counts[key] = { name: it.name || key, qty: 0 };
-            counts[key].qty += qty;
+      ordersList.forEach((ord) => {
+        ord.items.forEach((it) => {
+          const q = Number(it.qty) || 0;
+          if (totals[it.id]) totals[it.id].count += q;
+          else {
+            const k = it.id || it.name;
+            if (!totals[k]) totals[k] = { name: it.name || k, count: 0 };
+            totals[k].count += q;
           }
         });
       });
 
-      totalsGrid.innerHTML = '';
-      Object.values(counts).forEach((entry) => {
-        const card = document.createElement('div');
-        card.className = 'total-card';
-        card.innerHTML = `<div class="label">${entry.name}</div><div class="num">${entry.qty}</div>`;
-        totalsGrid.appendChild(card);
+      summaryRow.innerHTML = '';
+      Object.values(totals).forEach((t) => {
+        const chip = document.createElement('div');
+        chip.className = 'summary-chip';
+        chip.textContent = `${t.name}: ${t.count}`;
+        summaryRow.appendChild(chip);
       });
 
-      ordersList.innerHTML = '';
-      if (!latestOrders.length) {
-        ordersList.innerHTML = '<p style="color:var(--muted);">لا توجد طلبات حالياً.</p>';
+      ordersContainer.innerHTML = '';
+      if (!ordersList.length) {
+        ordersContainer.innerHTML = '<p style="color:#777;">لا توجد طلبات.</p>';
         return;
       }
 
-      latestOrders.forEach((order) => {
-        const card = document.createElement('div');
-        card.className = 'order-card';
-        const timeStr = order.createdAt
-          ? new Date(order.createdAt).toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' })
+      ordersList.forEach((ord) => {
+        const div = document.createElement('div');
+        div.className = 'order-item';
+        const time = ord.createdAt
+          ? new Date(ord.createdAt).toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' })
           : '';
-        const itemsHtml = order.items
-          .map((it) => `<li>${it.name} × ${it.qty}</li>`)
-          .join('');
-
-        card.innerHTML = `
-          <div class="order-top">
-            <span>العميل: ${order.customerName} — الإجمالي: ${order.total} ج</span>
-            <span class="order-time">${timeStr}</span>
+        const listHtml = ord.items.map((x) => `${x.name} × ${x.qty}`).join(' - ');
+        div.innerHTML = `
+          <div style="display:flex; justify-content:space-between; font-weight:bold; margin-bottom:4px;">
+            <span>${ord.customerName} (${ord.total} ج)</span>
+            <span style="font-size:12px; color:#666;">${time}</span>
           </div>
-          <ul class="order-items">${itemsHtml}</ul>
-          <div style="margin-top:10px; text-align:left;">
-            <button class="btn-danger" type="button">حذف الطلب</button>
-          </div>
+          <div style="font-size:13px; margin-bottom:6px;">${listHtml}</div>
+          <button class="btn-del" type="button">حذف</button>
         `;
-
-        card.querySelector('button').addEventListener('click', () => deleteOrder(order.id));
-        ordersList.appendChild(card);
+        div.querySelector('button').onclick = async () => {
+          await fetch(`${FIREBASE_DB_URL}/orders/${ord.id}.json`, { method: 'DELETE' });
+          await loadOrders();
+        };
+        ordersContainer.appendChild(div);
       });
     }
 
-    async function deleteOrder(orderId) {
-      try {
-        await fetch(`${FIREBASE_DB_URL}/orders/${orderId}.json`, { method: 'DELETE' });
-        await fetchOrdersOnce();
-      } catch (_) {}
-    }
+    brandBtn.ondblclick = () => {
+      codeInput.value = '';
+      codeErr.textContent = '';
+      authModal.classList.add('open');
+      codeInput.focus();
+    };
 
-    async function clearAllOrders() {
-      try {
-        await fetch(ORDERS_ENDPOINT, { method: 'DELETE' });
-        await fetchOrdersOnce();
-      } catch (_) {}
-    }
+    cancelCodeBtn.onclick = () => authModal.classList.remove('open');
 
-    brandTitle.addEventListener('dblclick', () => {
-      passInput.value = '';
-      passError.textContent = '';
-      passModal.classList.add('open');
-      passInput.focus();
-    });
-
-    cancelPassBtn.addEventListener('click', () => {
-      passModal.classList.remove('open');
-    });
-
-    confirmPassBtn.addEventListener('click', () => {
-      if (passInput.value.trim() === ADMIN_PASSCODE) {
-        isAdminUnlocked = true;
-        passModal.classList.remove('open');
-        adminPanel.classList.add('visible');
-        renderAdmin();
-        adminPanel.scrollIntoView({ behavior: 'smooth' });
+    okCodeBtn.onclick = () => {
+      if (codeInput.value.trim() === ADMIN_CODE) {
+        adminOpen = true;
+        authModal.classList.remove('open');
+        adminBox.classList.add('show');
+        drawAdmin();
       } else {
-        passError.textContent = 'الرمز السري غير صحيح.';
+        codeErr.textContent = 'الكود غلط';
       }
-    });
+    };
 
-    passInput.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter') confirmPassBtn.click();
-    });
+    codeInput.onkeydown = (e) => {
+      if (e.key === 'Enter') okCodeBtn.click();
+    };
 
-    closeAdminBtn.addEventListener('click', () => {
-      isAdminUnlocked = false;
-      adminPanel.classList.remove('visible');
-    });
+    hideAdminBtn.onclick = () => {
+      adminOpen = false;
+      adminBox.classList.remove('show');
+    };
 
-    clearAllBtn.addEventListener('click', clearAllOrders);
-    submitOrderBtn.addEventListener('click', submitOrder);
+    clearOrdersBtn.onclick = async () => {
+      await fetch(ORDERS_URL, { method: 'DELETE' });
+      await loadOrders();
+    };
 
-    renderMenu();
-    renderCart();
-    startRealtimeStream();
+    sendBtn.onclick = sendOrder;
+
+    drawMenu();
+    drawCart();
+    initSync();
   </script>
 </body>
 </html>
