@@ -148,13 +148,18 @@
 
     .tracker-addons-list {
       margin-top: 6px;
-      padding-right: 14px;
-      font-size: 0.84rem;
-      color: var(--muted);
+      padding-right: 4px;
+      list-style: none;
+      font-size: 0.86rem;
+      color: var(--text);
     }
 
     .tracker-addons-list li {
-      margin-bottom: 2px;
+      margin-bottom: 3px;
+      padding: 2px 6px;
+      background: #ffffff;
+      border-radius: 6px;
+      border: 1px solid #f0ebe3;
     }
 
     .tracker-empty {
@@ -646,7 +651,7 @@
 
     .summary-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
       gap: 10px;
     }
 
@@ -657,11 +662,18 @@
       padding: 12px;
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: 6px;
+    }
+
+    .summary-box .s-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
     }
 
     .summary-box .s-name {
-      font-size: 0.9rem;
+      font-size: 0.95rem;
       font-weight: 700;
       color: var(--text);
     }
@@ -670,6 +682,20 @@
       font-size: 1.2rem;
       font-weight: 800;
       color: var(--primary);
+    }
+
+    .summary-addons-list {
+      list-style: none;
+      font-size: 0.84rem;
+      color: var(--muted);
+      border-top: 1px dashed #e6dfd5;
+      padding-top: 6px;
+    }
+
+    .summary-addons-list li {
+      margin-bottom: 2px;
+      color: var(--text);
+      font-weight: 600;
     }
 
     .order-card {
@@ -1116,6 +1142,15 @@
       return allItems;
     }
 
+    function getCombinedItemsForAdminSummary() {
+      const combined = [];
+      (liveOrders || []).forEach(ord => {
+        (ord.items || []).forEach(it => combined.push(it));
+      });
+      getAllActiveItemsForTracker().forEach(it => combined.push(it));
+      return combined;
+    }
+
     function buildBreakdownByItem(itemsArray) {
       const map = {};
       MENU_ITEMS.forEach(m => {
@@ -1177,7 +1212,7 @@
         .map(row => {
           const addonEntries = Object.entries(row.addonsBreakdown);
           const addonsHtml = addonEntries.length
-            ? `<ul class="tracker-addons-list">${addonEntries.map(([addonName, count]) => `<li>${addonName}: <strong>${count}</strong></li>`).join('')}</ul>`
+            ? `<ul class="tracker-addons-list">${addonEntries.map(([addonName, count]) => `<li>${count} ${row.label} ${addonName}</li>`).join('')}</ul>`
             : '';
 
           return `
@@ -1385,6 +1420,9 @@
     async function fetchLiveCartsSnapshot() {
       if (!hasFirebaseConfig()) {
         renderSideTracker();
+        if (document.getElementById('adminView').style.display === 'block') {
+          renderAdminOrders();
+        }
         return;
       }
       try {
@@ -1392,6 +1430,9 @@
         const data = await res.json();
         liveCartsMap = (data && typeof data === 'object') ? data : {};
         renderSideTracker();
+        if (document.getElementById('adminView').style.display === 'block') {
+          renderAdminOrders();
+        }
       } catch (_) {}
     }
 
@@ -1415,57 +1456,29 @@
       } catch (_) {}
     }
 
-    function computeItemTotals(orders) {
-      const counts = {
-        foul: 0,
-        taamia: 0,
-        chips: 0,
-        fries: 0,
-        moussaka: 0
-      };
-
-      orders.forEach(order => {
-        (order.items || []).forEach(item => {
-          const qty = Number(item.qty) || 0;
-          if (item.menuId && counts[item.menuId] !== undefined) {
-            counts[item.menuId] += qty;
-          } else if ((item.name || '').includes('فول')) {
-            counts.foul += qty;
-          } else if ((item.name || '').includes('طعمية')) {
-            counts.taamia += qty;
-          } else if ((item.name || '').includes('شيبسي')) {
-            counts.chips += qty;
-          } else if ((item.name || '').includes('صوابع')) {
-            counts.fries += qty;
-          } else if ((item.name || '').includes('مسقعة')) {
-            counts.moussaka += qty;
-          }
-        });
-      });
-
-      return [
-        { label: 'فول', count: counts.foul },
-        { label: 'طعمية', count: counts.taamia },
-        { label: 'بطاطس شيبسي', count: counts.chips },
-        { label: 'بطاطس صوابع', count: counts.fries },
-        { label: 'مسقعة', count: counts.moussaka }
-      ];
-    }
-
     function renderAdminOrders() {
       const summaryEl = document.getElementById('itemsSummaryCard');
       const list = document.getElementById('adminOrdersList');
 
-      const totals = computeItemTotals(liveOrders);
+      const totals = buildBreakdownByItem(getCombinedItemsForAdminSummary());
       summaryEl.innerHTML = `
-        <div class="summary-title">إجمالي المطلوب من كل صنف</div>
+        <div class="summary-title">إجمالي المطلوب من كل صنف والإضافات</div>
         <div class="summary-grid">
-          ${totals.map(t => `
-            <div class="summary-box">
-              <span class="s-name">${t.label}</span>
-              <span class="s-count">${t.count}</span>
-            </div>
-          `).join('')}
+          ${totals.map(t => {
+            const addonLines = Object.entries(t.addonsBreakdown || {});
+            const addonsHtml = addonLines.length
+              ? `<ul class="summary-addons-list">${addonLines.map(([addonName, count]) => `<li>${count} ${t.label} ${addonName}</li>`).join('')}</ul>`
+              : '';
+            return `
+              <div class="summary-box">
+                <div class="s-head">
+                  <span class="s-name">${t.label}</span>
+                  <span class="s-count">${t.totalQty}</span>
+                </div>
+                ${addonsHtml}
+              </div>
+            `;
+          }).join('')}
         </div>
       `;
 
