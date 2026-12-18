@@ -54,119 +54,9 @@
     }
 
     .container {
-      max-width: 1040px;
+      max-width: 680px;
       margin: 24px auto;
       padding: 0 16px;
-    }
-
-    .main-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1.35fr) minmax(290px, 0.9fr);
-      gap: 20px;
-      align-items: start;
-    }
-
-    @media (max-width: 860px) {
-      .main-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .side-tracker {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 18px;
-      position: sticky;
-      top: 96px;
-    }
-
-    @media (max-width: 860px) {
-      .side-tracker {
-        position: static;
-      }
-    }
-
-    .side-tracker-title {
-      font-size: 1.1rem;
-      font-weight: 800;
-      color: var(--primary);
-      margin-bottom: 6px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .side-live-tag {
-      font-size: 0.75rem;
-      font-weight: 700;
-      color: var(--accent);
-      background: #e8f5ec;
-      padding: 2px 8px;
-      border-radius: 999px;
-      white-space: nowrap;
-    }
-
-    .side-sub {
-      font-size: 0.82rem;
-      color: var(--muted);
-      margin-bottom: 14px;
-      padding-bottom: 10px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .tracker-item {
-      border: 1px solid #ece6dc;
-      background: #fcfbf9;
-      border-radius: 10px;
-      padding: 10px 12px;
-      margin-bottom: 10px;
-    }
-
-    .tracker-item:last-child {
-      margin-bottom: 0;
-    }
-
-    .tracker-item-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-weight: 800;
-      font-size: 0.98rem;
-      color: var(--text);
-    }
-
-    .tracker-count-badge {
-      background: #fdf6f2;
-      color: var(--primary);
-      border: 1px solid #e6d3c5;
-      padding: 1px 9px;
-      border-radius: 999px;
-      font-size: 0.88rem;
-    }
-
-    .tracker-addons-list {
-      margin-top: 6px;
-      padding-right: 4px;
-      list-style: none;
-      font-size: 0.86rem;
-      color: var(--text);
-    }
-
-    .tracker-addons-list li {
-      margin-bottom: 3px;
-      padding: 2px 6px;
-      background: #ffffff;
-      border-radius: 6px;
-      border: 1px solid #f0ebe3;
-    }
-
-    .tracker-empty {
-      text-align: center;
-      color: var(--muted);
-      font-size: 0.9rem;
-      padding: 14px 6px;
     }
 
     .menu-list {
@@ -651,7 +541,7 @@
 
     .summary-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
       gap: 10px;
     }
 
@@ -662,40 +552,91 @@
       padding: 12px;
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 4px;
+      cursor: pointer;
+      user-select: none;
+      transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
     }
 
-    .summary-box .s-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
+    .summary-box:hover {
+      border-color: var(--primary);
+    }
+
+    .summary-box.selected {
+      border-color: var(--primary);
+      background: #fdf6f2;
+      box-shadow: 0 3px 10px rgba(140, 74, 39, 0.08);
     }
 
     .summary-box .s-name {
-      font-size: 0.95rem;
+      font-size: 0.9rem;
       font-weight: 700;
       color: var(--text);
     }
 
     .summary-box .s-count {
-      font-size: 1.2rem;
+      font-size: 1.25rem;
       font-weight: 800;
       color: var(--primary);
     }
 
-    .summary-addons-list {
-      list-style: none;
-      font-size: 0.84rem;
+    .summary-box .s-hint {
+      font-size: 0.75rem;
       color: var(--muted);
-      border-top: 1px dashed #e6dfd5;
-      padding-top: 6px;
+      font-weight: 600;
     }
 
-    .summary-addons-list li {
-      margin-bottom: 2px;
-      color: var(--text);
+    .item-detail-panel {
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: 10px;
+      border: 1px solid #e6d8cc;
+      background: #fcfbf9;
+    }
+
+    .detail-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-weight: 800;
+      color: var(--primary);
+      font-size: 1rem;
+    }
+
+    .detail-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .detail-stat-pill {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    .detail-addons-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .detail-addons-list li {
+      display: flex;
+      justify-content: space-between;
+      padding: 6px 2px;
+      border-bottom: 1px dashed #e6dfd5;
+      font-size: 0.9rem;
       font-weight: 600;
+    }
+
+    .detail-addons-list li:last-child {
+      border-bottom: none;
     }
 
     .order-card {
@@ -724,39 +665,26 @@
 
   <div class="container">
     <div id="orderView">
-      <div class="main-grid">
-        <div>
-          <div class="menu-list" id="menuContainer"></div>
+      <div class="menu-list" id="menuContainer"></div>
 
-          <div class="cart-section">
-            <div class="cart-title">الطلبات المختارة</div>
-            <div id="cartItems">
-              <div class="cart-empty">لم يتم اختيار أي أصناف بعد. اضغط على الصنف المطلوب بالأعلى لإضافته.</div>
-            </div>
-
-            <div class="customer-box">
-              <label for="customerName">اسم العميل *</label>
-              <input type="text" id="customerName" class="customer-input" placeholder="اكتب اسمك هنا لتأكيد الطلب" />
-              <div id="nameError" class="error-msg">يرجى كتابة اسم العميل أولاً قبل تأكيد الطلب.</div>
-            </div>
-
-            <div class="total-row">
-              <span>الإجمالي</span>
-              <span id="cartTotal">0 ج.م</span>
-            </div>
-
-            <button id="submitOrderBtn" class="submit-btn" disabled>تأكيد الطلب</button>
-          </div>
+      <div class="cart-section">
+        <div class="cart-title">الطلبات المختارة</div>
+        <div id="cartItems">
+          <div class="cart-empty">لم يتم اختيار أي أصناف بعد. اضغط على الصنف المطلوب بالأعلى لإضافته.</div>
         </div>
 
-        <aside class="side-tracker" id="sideTracker">
-          <div class="side-tracker-title">
-            <span>المطلوب من كل صنف</span>
-            <span class="side-live-tag">تعديل فوري</span>
-          </div>
-          <div class="side-sub">يتحدث مباشرة عند إضافة أي عميل لصنف أو إضافات</div>
-          <div id="sideTrackerBody"></div>
-        </aside>
+        <div class="customer-box">
+          <label for="customerName">اسم العميل *</label>
+          <input type="text" id="customerName" class="customer-input" placeholder="اكتب اسمك هنا لتأكيد الطلب" />
+          <div id="nameError" class="error-msg">يرجى كتابة اسم العميل أولاً قبل تأكيد الطلب.</div>
+        </div>
+
+        <div class="total-row">
+          <span>الإجمالي</span>
+          <span id="cartTotal">0 ج.م</span>
+        </div>
+
+        <button id="submitOrderBtn" class="submit-btn" disabled>تأكيد الطلب</button>
       </div>
     </div>
 
@@ -863,19 +791,12 @@
       }
     ];
 
-    const sessionId = 'sess_' + (sessionStorage.getItem('mansour_sid') || (() => {
-      const id = Math.random().toString(36).slice(2, 10) + '_' + Date.now().toString(36);
-      sessionStorage.setItem('mansour_sid', id);
-      return id;
-    })());
-
     let activeCardId = null;
     let itemStates = {};
     let cart = [];
     let liveOrders = [];
-    let liveCartsMap = {};
     let liveStream = null;
-    let liveCartsStream = null;
+    let selectedAdminItemKey = 'foul';
 
     MENU_ITEMS.forEach(item => {
       itemStates[item.id] = {
@@ -890,14 +811,6 @@
 
     function getOrdersEndpoint() {
       return `${FIREBASE_DB_URL.replace(/\/+$/, '')}/mansour_orders.json`;
-    }
-
-    function getLiveCartsEndpoint() {
-      return `${FIREBASE_DB_URL.replace(/\/+$/, '')}/mansour_live_carts.json`;
-    }
-
-    function getSessionLiveCartEndpoint() {
-      return `${FIREBASE_DB_URL.replace(/\/+$/, '')}/mansour_live_carts/${sessionId}.json`;
     }
 
     function renderMenu() {
@@ -1026,36 +939,6 @@
       renderMenu();
     }
 
-    function syncLiveCartToRemote() {
-      liveCartsMap[sessionId] = {
-        items: cart,
-        updatedAt: Date.now()
-      };
-      renderSideTracker();
-
-      if (hasFirebaseConfig()) {
-        fetch(getSessionLiveCartEndpoint(), {
-          method: 'PUT',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            items: cart,
-            updatedAt: Date.now()
-          })
-        }).catch(() => {});
-      }
-    }
-
-    function clearSessionLiveCart() {
-      delete liveCartsMap[sessionId];
-      renderSideTracker();
-
-      if (hasFirebaseConfig()) {
-        fetch(getSessionLiveCartEndpoint(), {
-          method: 'DELETE'
-        }).catch(() => {});
-      }
-    }
-
     function addToCart(itemId) {
       const item = MENU_ITEMS.find(i => i.id === itemId);
       const state = itemStates[itemId];
@@ -1091,13 +974,11 @@
 
       renderMenu();
       renderCart();
-      syncLiveCartToRemote();
     }
 
     function removeCartItem(id) {
       cart = cart.filter(c => c.id !== id);
       renderCart();
-      syncLiveCartToRemote();
     }
 
     function renderCart() {
@@ -1131,101 +1012,6 @@
 
       totalEl.textContent = `${grandTotal} ج.م`;
       submitBtn.disabled = false;
-    }
-
-    function getAllActiveItemsForTracker() {
-      const allItems = [];
-      Object.entries(liveCartsMap || {}).forEach(([sid, entry]) => {
-        const items = Array.isArray(entry && entry.items) ? entry.items : [];
-        items.forEach(it => allItems.push({ ...it, _sid: sid }));
-      });
-      return allItems;
-    }
-
-    function getCombinedItemsForAdminSummary() {
-      const combined = [];
-      (liveOrders || []).forEach(ord => {
-        (ord.items || []).forEach(it => combined.push(it));
-      });
-      getAllActiveItemsForTracker().forEach(it => combined.push(it));
-      return combined;
-    }
-
-    function buildBreakdownByItem(itemsArray) {
-      const map = {};
-      MENU_ITEMS.forEach(m => {
-        map[m.id] = {
-          id: m.id,
-          label: m.shortLabel || m.name,
-          totalQty: 0,
-          addonsBreakdown: {}
-        };
-      });
-
-      itemsArray.forEach(item => {
-        const qty = Number(item.qty) || 0;
-        if (qty <= 0) return;
-
-        let key = item.menuId;
-        if (!key || !map[key]) {
-          const n = item.name || '';
-          if (n.includes('فول')) key = 'foul';
-          else if (n.includes('طعمية')) key = 'taamia';
-          else if (n.includes('شيبسي')) key = 'chips';
-          else if (n.includes('صوابع')) key = 'fries';
-          else if (n.includes('مسقعة')) key = 'moussaka';
-          else key = n || 'other';
-        }
-
-        if (!map[key]) {
-          map[key] = {
-            id: key,
-            label: item.shortLabel || item.name || key,
-            totalQty: 0,
-            addonsBreakdown: {}
-          };
-        }
-
-        const addonLabel = (item.addonsText && item.addonsText.trim()) ? item.addonsText.trim() : 'بدون إضافات';
-        map[key].totalQty += qty;
-        map[key].addonsBreakdown[addonLabel] = (map[key].addonsBreakdown[addonLabel] || 0) + qty;
-      });
-
-      return Object.values(map);
-    }
-
-    function renderSideTracker() {
-      const bodyEl = document.getElementById('sideTrackerBody');
-      if (!bodyEl) return;
-
-      const activeItems = getAllActiveItemsForTracker();
-      const breakdown = buildBreakdownByItem(activeItems);
-      const anyItemAdded = breakdown.some(x => x.totalQty > 0);
-
-      if (!anyItemAdded) {
-        bodyEl.innerHTML = '<div class="tracker-empty">لا توجد ساندوتشات أو أصناف مضافة حالياً.</div>';
-        return;
-      }
-
-      bodyEl.innerHTML = breakdown
-        .filter(x => x.totalQty > 0)
-        .map(row => {
-          const addonEntries = Object.entries(row.addonsBreakdown);
-          const addonsHtml = addonEntries.length
-            ? `<ul class="tracker-addons-list">${addonEntries.map(([addonName, count]) => `<li>${count} ${row.label} ${addonName}</li>`).join('')}</ul>`
-            : '';
-
-          return `
-            <div class="tracker-item">
-              <div class="tracker-item-head">
-                <span>${row.label}</span>
-                <span class="tracker-count-badge">${row.totalQty}</span>
-              </div>
-              ${addonsHtml}
-            </div>
-          `;
-        })
-        .join('');
     }
 
     async function saveOrderRemote(orderRecord) {
@@ -1274,7 +1060,6 @@
 
       try {
         await saveOrderRemote(orderRecord);
-        clearSessionLiveCart();
         showInvoice(orderRecord);
       } catch (err) {
         submitBtn.disabled = false;
@@ -1312,12 +1097,10 @@
 
     function resetOrder() {
       cart = [];
-      clearSessionLiveCart();
       document.getElementById('customerName').value = '';
       document.getElementById('successView').style.display = 'none';
       document.getElementById('orderView').style.display = 'block';
       renderCart();
-      renderSideTracker();
     }
 
     let lastTap = 0;
@@ -1369,7 +1152,6 @@
       stopRealtimeAdminSync();
       document.getElementById('adminView').style.display = 'none';
       document.getElementById('orderView').style.display = 'block';
-      renderSideTracker();
     }
 
     function stopRealtimeAdminSync() {
@@ -1417,69 +1199,108 @@
       });
     }
 
-    async function fetchLiveCartsSnapshot() {
-      if (!hasFirebaseConfig()) {
-        renderSideTracker();
-        if (document.getElementById('adminView').style.display === 'block') {
-          renderAdminOrders();
-        }
-        return;
+    function resolveMenuKey(item) {
+      if (item.menuId && MENU_ITEMS.some(m => m.id === item.menuId)) {
+        return item.menuId;
       }
-      try {
-        const res = await fetch(getLiveCartsEndpoint());
-        const data = await res.json();
-        liveCartsMap = (data && typeof data === 'object') ? data : {};
-        renderSideTracker();
-        if (document.getElementById('adminView').style.display === 'block') {
-          renderAdminOrders();
-        }
-      } catch (_) {}
+      const n = item.name || '';
+      if (n.includes('فول')) return 'foul';
+      if (n.includes('طعمية')) return 'taamia';
+      if (n.includes('شيبسي')) return 'chips';
+      if (n.includes('صوابع')) return 'fries';
+      if (n.includes('مسقعة')) return 'moussaka';
+      return 'other';
     }
 
-    function startLiveCartsSync() {
-      if (liveCartsStream) {
-        liveCartsStream.close();
-        liveCartsStream = null;
-      }
-      fetchLiveCartsSnapshot();
-      if (!hasFirebaseConfig()) return;
+    function computeDetailedItemTotals(orders) {
+      const statsMap = {};
+      MENU_ITEMS.forEach(m => {
+        statsMap[m.id] = {
+          key: m.id,
+          label: m.shortLabel || m.name,
+          fullName: m.name,
+          totalQty: 0,
+          sadaQty: 0,
+          addonsQty: 0,
+          addonsBreakdown: {}
+        };
+      });
 
-      try {
-        const streamUrl = `${getLiveCartsEndpoint()}?accept=text/event-stream`;
-        liveCartsStream = new EventSource(streamUrl);
-        liveCartsStream.addEventListener('put', () => {
-          fetchLiveCartsSnapshot();
+      orders.forEach(order => {
+        (order.items || []).forEach(item => {
+          const qty = Number(item.qty) || 0;
+          if (qty <= 0) return;
+          const key = resolveMenuKey(item);
+          if (!statsMap[key]) return;
+
+          const entry = statsMap[key];
+          entry.totalQty += qty;
+
+          const rawAddons = (item.addonsText || '').trim();
+          const hasNoAddons = !rawAddons || rawAddons === 'بدون إضافات';
+          const parts = hasNoAddons
+            ? []
+            : rawAddons.split('+').map(s => s.trim()).filter(Boolean);
+
+          const isOnlySada = parts.length === 1 && parts[0] === 'سادة';
+
+          if (hasNoAddons || isOnlySada) {
+            entry.sadaQty += qty;
+          } else {
+            entry.addonsQty += qty;
+            const realAddons = parts.filter(p => p !== 'سادة');
+            const labelToShow = realAddons.length ? realAddons.join(' + ') : rawAddons;
+            entry.addonsBreakdown[labelToShow] = (entry.addonsBreakdown[labelToShow] || 0) + qty;
+          }
         });
-        liveCartsStream.addEventListener('patch', () => {
-          fetchLiveCartsSnapshot();
-        });
-      } catch (_) {}
+      });
+
+      return Object.values(statsMap);
+    }
+
+    function selectAdminItem(key) {
+      selectedAdminItemKey = key;
+      renderAdminOrders();
     }
 
     function renderAdminOrders() {
       const summaryEl = document.getElementById('itemsSummaryCard');
       const list = document.getElementById('adminOrdersList');
 
-      const totals = buildBreakdownByItem(getCombinedItemsForAdminSummary());
+      const totals = computeDetailedItemTotals(liveOrders);
+      const activeDetail = totals.find(t => t.key === selectedAdminItemKey) || totals[0];
+
+      const addonEntries = activeDetail ? Object.entries(activeDetail.addonsBreakdown) : [];
+      const addonListHtml = addonEntries.length
+        ? `<ul class="detail-addons-list">${addonEntries.map(([name, cnt]) => `<li><span>${name}</span><span>${cnt}</span></li>`).join('')}</ul>`
+        : `<div style="font-size:0.86rem; color:var(--muted);">لا توجد إضافات مطلوبة على هذا الصنف حالياً.</div>`;
+
       summaryEl.innerHTML = `
-        <div class="summary-title">إجمالي المطلوب من كل صنف والإضافات</div>
+        <div class="summary-title">إجمالي المطلوب من كل صنف (اضغط على أي صنف لمعرفة السادة والإضافات)</div>
         <div class="summary-grid">
-          ${totals.map(t => {
-            const addonLines = Object.entries(t.addonsBreakdown || {});
-            const addonsHtml = addonLines.length
-              ? `<ul class="summary-addons-list">${addonLines.map(([addonName, count]) => `<li>${count} ${t.label} ${addonName}</li>`).join('')}</ul>`
-              : '';
-            return `
-              <div class="summary-box">
-                <div class="s-head">
-                  <span class="s-name">${t.label}</span>
-                  <span class="s-count">${t.totalQty}</span>
-                </div>
-                ${addonsHtml}
-              </div>
-            `;
-          }).join('')}
+          ${totals.map(t => `
+            <div class="summary-box ${t.key === activeDetail.key ? 'selected' : ''}" onclick="selectAdminItem('${t.key}')">
+              <span class="s-name">${t.label}</span>
+              <span class="s-count">${t.totalQty}</span>
+              <span class="s-hint">سادة: ${t.sadaQty} | إضافات: ${t.addonsQty}</span>
+            </div>
+          `).join('')}
         </div>
+
+        ${activeDetail ? `
+          <div class="item-detail-panel" id="selectedItemDetail">
+            <div class="detail-head">
+              <span>تفاصيل: ${activeDetail.fullName}</span>
+              <span>الإجمالي: ${activeDetail.totalQty}</span>
+            </div>
+            <div class="detail-stats">
+              <span class="detail-stat-pill">سادة: ${activeDetail.sadaQty}</span>
+              <span class="detail-stat-pill">بالإضافات: ${activeDetail.addonsQty}</span>
+            </div>
+            <div style="font-size:0.86rem; font-weight:700; color:var(--muted); margin-bottom:6px;">الإضافات المطلوبة:</div>
+            ${addonListHtml}
+          </div>
+        ` : ''}
       `;
 
       if (!liveOrders.length) {
@@ -1510,18 +1331,13 @@
       localStorage.removeItem('mansour_orders');
       if (hasFirebaseConfig()) {
         await fetch(getOrdersEndpoint(), { method: 'DELETE' });
-        await fetch(getLiveCartsEndpoint(), { method: 'DELETE' });
       }
       liveOrders = [];
-      liveCartsMap = {};
       renderAdminOrders();
-      renderSideTracker();
     }
 
     renderMenu();
     renderCart();
-    renderSideTracker();
-    startLiveCartsSync();
   </script>
 </body>
 </html>
