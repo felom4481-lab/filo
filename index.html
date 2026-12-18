@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>مطعم منصور</title>
+  <title>عم منصور</title>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
@@ -154,6 +154,7 @@
       font-weight: 600;
       transition: all 0.15s;
       user-select: none;
+      touch-action: manipulation;
     }
 
     .addon-option.selected {
@@ -162,10 +163,9 @@
       color: var(--primary);
     }
 
-    .addon-option.disabled {
-      opacity: 0.45;
-      pointer-events: none;
-      background: #f3f3f3;
+    .addon-option.muted-addon {
+      opacity: 0.55;
+      background: #f5f3ef;
     }
 
     .addon-extra {
@@ -199,6 +199,7 @@
       font-weight: 700;
       cursor: pointer;
       color: var(--text);
+      touch-action: manipulation;
     }
 
     .qty-btn:hover {
@@ -223,6 +224,7 @@
       font-weight: 700;
       cursor: pointer;
       transition: background 0.2s;
+      touch-action: manipulation;
     }
 
     .add-btn:hover {
@@ -528,7 +530,7 @@
 <body>
 
   <header>
-    <h1 id="brandTitle" title="">مطعم منصور</h1>
+    <h1 id="brandTitle" title="">عم منصور</h1>
   </header>
 
   <div class="container">
@@ -684,9 +686,9 @@
             <div class="addons-grid">
               ${item.addons.map(addon => {
                 const selected = state.selectedAddons.includes(addon.id);
-                const disabled = !addon.exclusive && isSadaSelected;
+                const muted = !addon.exclusive && isSadaSelected;
                 return `
-                  <div class="addon-option ${selected ? 'selected' : ''} ${disabled ? 'disabled' : ''}"
+                  <div class="addon-option ${selected ? 'selected' : ''} ${muted ? 'muted-addon' : ''}"
                        data-item="${item.id}" data-addon="${addon.id}">
                     <span>${addon.label}</span>
                     ${addon.price > 0 ? `<span class="addon-extra">+${addon.price} ج.م</span>` : ''}
@@ -734,7 +736,7 @@
       }
 
       const addonEl = e.target.closest('.addon-option');
-      if (addonEl && !addonEl.classList.contains('disabled')) {
+      if (addonEl) {
         const itemId = addonEl.getAttribute('data-item');
         const addonId = addonEl.getAttribute('data-addon');
         toggleAddon(itemId, addonId);
