@@ -7,279 +7,280 @@
   <style>
     * {
       box-sizing: border-box;
-      font-family: Tahoma, Arial, sans-serif;
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
     }
 
     body {
       margin: 0;
-      background: #f4f1ea;
-      color: #222;
+      background: #f7f5f0;
+      color: #1f1f1f;
     }
 
-    .topbar {
-      background: #fff;
-      border-bottom: 2px solid #d9cfc1;
-      padding: 12px 16px;
+    header {
+      background: #ffffff;
+      border-bottom: 1px solid #e5dfd5;
+      padding: 14px 20px;
       display: flex;
-      align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      align-items: center;
       flex-wrap: wrap;
+      gap: 10px;
     }
 
     .brand {
-      font-size: 22px;
-      font-weight: bold;
-      color: #a83800;
+      font-size: 24px;
+      font-weight: 700;
+      color: #c2410c;
       cursor: pointer;
       user-select: none;
     }
 
     .status {
       font-size: 13px;
-      background: #eee7dc;
-      padding: 5px 10px;
-      border-radius: 6px;
+      padding: 6px 12px;
+      border-radius: 20px;
+      background: #f1ede6;
+      color: #444;
     }
 
-    .wrap {
-      max-width: 1000px;
-      margin: 16px auto;
-      padding: 0 12px 36px;
+    main {
+      max-width: 1120px;
+      margin: 20px auto;
+      padding: 0 16px 40px;
       display: grid;
-      grid-template-columns: 1.3fr 0.9fr;
-      gap: 14px;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 18px;
     }
 
-    @media (max-width: 760px) {
-      .wrap {
+    @media (max-width: 820px) {
+      main {
         grid-template-columns: 1fr;
       }
     }
 
-    .box {
-      background: #fff;
-      border: 1px solid #dcd2c5;
-      border-radius: 8px;
-      padding: 14px;
+    .card-box {
+      background: #ffffff;
+      border: 1px solid #e5dfd5;
+      border-radius: 12px;
+      padding: 16px;
     }
 
-    .box h3 {
-      margin: 0 0 10px;
-      font-size: 16px;
-      border-bottom: 1px solid #eee6da;
-      padding-bottom: 6px;
+    .card-box h2 {
+      margin: 0 0 14px;
+      font-size: 18px;
     }
 
-    .grid {
+    .menu-list {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+      gap: 12px;
+    }
+
+    .menu-card {
+      border: 1px solid #ece6dc;
+      border-radius: 10px;
+      padding: 12px;
+      background: #fcfbf9;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
       gap: 10px;
     }
 
-    .card {
-      border: 1px solid #e2d9cc;
-      border-radius: 8px;
-      padding: 10px;
-      background: #fcfaf7;
-      text-align: center;
+    .menu-title {
+      font-size: 16px;
+      font-weight: 700;
     }
 
-    .name {
-      font-weight: bold;
-      font-size: 15px;
-      margin-bottom: 4px;
-    }
-
-    .price {
+    .menu-price {
+      font-size: 14px;
       color: #666;
-      font-size: 13px;
-      margin-bottom: 8px;
     }
 
-    .controls {
+    .qty-box {
       display: flex;
       align-items: center;
-      justify-content: center;
-      gap: 10px;
+      justify-content: space-between;
+      gap: 8px;
     }
 
     button {
+      border: 1px solid #d6cec2;
+      background: #f6f2eb;
+      color: #1f1f1f;
+      border-radius: 8px;
+      padding: 7px 12px;
+      font-weight: 700;
       cursor: pointer;
-      border: 1px solid #c9beae;
-      background: #f5efe6;
-      color: #222;
-      border-radius: 6px;
-      padding: 6px 11px;
-      font-weight: bold;
       touch-action: manipulation;
     }
 
-    .btn-send {
+    .btn-primary {
       width: 100%;
-      background: #a83800;
+      background: #c2410c;
       color: #fff;
-      border-color: #a83800;
-      padding: 10px;
+      border-color: #c2410c;
+      padding: 11px;
       font-size: 15px;
       margin-top: 8px;
     }
 
-    .btn-del {
-      background: #ffe5e5;
-      border-color: #e5a9a9;
-      color: #900;
-      padding: 4px 9px;
+    .btn-danger {
+      background: #fee2e2;
+      border-color: #fca5a5;
+      color: #991b1b;
+      padding: 5px 10px;
       font-size: 12px;
     }
 
     input {
       width: 100%;
-      padding: 8px 10px;
-      border: 1px solid #cbbda9;
-      border-radius: 6px;
-      margin-bottom: 8px;
+      padding: 9px 12px;
+      border: 1px solid #d6cec2;
+      border-radius: 8px;
       font-size: 14px;
+      margin-bottom: 8px;
     }
 
-    .cart-items {
+    .cart-list {
       list-style: none;
       padding: 0;
-      margin: 0 0 10px;
+      margin: 0 0 12px;
     }
 
-    .cart-items li {
+    .cart-list li {
       display: flex;
       justify-content: space-between;
-      padding: 5px 0;
-      border-bottom: 1px dashed #e5ddd0;
+      padding: 6px 0;
+      border-bottom: 1px dashed #e6e0d6;
       font-size: 14px;
     }
 
     .msg {
       margin-top: 8px;
       font-size: 13px;
-      font-weight: bold;
-      color: #166534;
+      font-weight: 700;
+      color: #15803d;
     }
 
     .err {
       color: #b91c1c;
     }
 
-    .admin-section {
+    .admin-panel {
       grid-column: 1 / -1;
       display: none;
     }
 
-    .admin-section.show {
+    .admin-panel.open {
       display: block;
     }
 
-    .summary-row {
+    .totals-wrap {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 14px;
+      gap: 10px;
+      margin-bottom: 16px;
     }
 
-    .summary-chip {
-      background: #f7f2ea;
-      border: 1px solid #dfd5c7;
-      border-radius: 6px;
-      padding: 7px 11px;
+    .total-pill {
+      background: #f7f5f0;
+      border: 1px solid #e5dfd5;
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-weight: 700;
       font-size: 14px;
-      font-weight: bold;
     }
 
-    .order-item {
-      border: 1px solid #e3dacd;
-      border-radius: 7px;
-      padding: 10px;
-      margin-bottom: 8px;
-      background: #fcfaf7;
+    .order-box {
+      border: 1px solid #e6e0d6;
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 10px;
+      background: #fcfbf9;
     }
 
-    .modal {
+    .modal-bg {
       position: fixed;
       inset: 0;
       background: rgba(0, 0, 0, 0.45);
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 14px;
-      z-index: 50;
+      padding: 16px;
+      z-index: 40;
     }
 
-    .modal.open {
+    .modal-bg.show {
       display: flex;
     }
 
-    .modal-box {
+    .modal-card {
       background: #fff;
-      padding: 16px;
-      border-radius: 8px;
+      border-radius: 12px;
+      padding: 18px;
       width: 100%;
-      max-width: 320px;
+      max-width: 340px;
+      border: 1px solid #e5dfd5;
     }
   </style>
 </head>
 <body>
-  <div class="topbar">
-    <div id="brandBtn" class="brand" title="اضغط مرتين لفتح الإدارة">عم منصور</div>
-    <div id="statusBadge" class="status">جاري الاتصال...</div>
-  </div>
+  <header>
+    <div id="brandHeader" class="brand" title="اضغط مرتين لفتح لوحة الإدارة">عم منصور</div>
+    <div id="connBadge" class="status">جاري الاتصال...</div>
+  </header>
 
-  <div class="wrap">
-    <div class="box">
-      <h3>المنيو</h3>
-      <div id="menuContainer" class="grid"></div>
-    </div>
+  <main>
+    <section class="card-box">
+      <h2>المنيو</h2>
+      <div id="menuList" class="menu-list"></div>
+    </section>
 
-    <div class="box">
-      <h3>الطلب</h3>
-      <ul id="cartContainer" class="cart-items"></ul>
-      <div style="display:flex; justify-content:space-between; font-weight:bold; margin-bottom:10px;">
-        <span>الإجمالي:</span>
-        <span id="totalText">0 ج</span>
+    <section class="card-box">
+      <h2>سلة الطلب</h2>
+      <ul id="cartList" class="cart-list"></ul>
+      <div style="display:flex; justify-content:space-between; font-weight:700; margin-bottom:10px;">
+        <span>الإجمالي</span>
+        <span id="cartTotal">0 ج</span>
       </div>
-      <input id="nameInput" type="text" placeholder="اسم العميل" />
-      <button id="sendBtn" class="btn-send" type="button">إرسال الطلب</button>
-      <div id="statusMsg" class="msg"></div>
-    </div>
+      <input id="customerInput" type="text" placeholder="اسم العميل" />
+      <button id="submitBtn" class="btn-primary" type="button">تأكيد الطلب</button>
+      <div id="feedbackMsg" class="msg"></div>
+    </section>
 
-    <div id="adminBox" class="box admin-section">
-      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
-        <h3 style="margin:0; border:none; padding:0;">إدارة الطلبات</h3>
-        <div style="display:flex; gap:6px;">
-          <button id="clearOrdersBtn" class="btn-del" type="button">مسح الكل</button>
-          <button id="hideAdminBtn" type="button">إغلاق</button>
+    <section id="adminSection" class="card-box admin-panel">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:12px;">
+        <h2 style="margin:0;">لوحة الإدارة</h2>
+        <div style="display:flex; gap:8px;">
+          <button id="deleteAllBtn" class="btn-danger" type="button">حذف الكل</button>
+          <button id="closeAdminBtn" type="button">إغلاق</button>
         </div>
       </div>
 
-      <div id="summaryRow" class="summary-row"></div>
-      <div id="ordersContainer"></div>
-    </div>
-  </div>
+      <div id="totalsWrap" class="totals-wrap"></div>
+      <div id="ordersList"></div>
+    </section>
+  </main>
 
-  <div id="authModal" class="modal">
-    <div class="modal-box">
-      <h3 style="margin:0 0 10px;">كود الإدارة</h3>
-      <input id="codeInput" type="password" placeholder="أدخل الكود" />
-      <div id="codeErr" class="msg err"></div>
-      <div style="display:flex; justify-content:flex-end; gap:6px; margin-top:6px;">
-        <button id="cancelCodeBtn" type="button">إلغاء</button>
-        <button id="okCodeBtn" type="button">تأكيد</button>
+  <div id="passModal" class="modal-bg">
+    <div class="modal-card">
+      <h2 style="margin:0 0 10px;">دخول الإدارة</h2>
+      <input id="passField" type="password" placeholder="أدخل الرمز السري" />
+      <div id="passMsg" class="msg err"></div>
+      <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:8px;">
+        <button id="cancelModalBtn" type="button">إلغاء</button>
+        <button id="confirmModalBtn" type="button">دخول</button>
       </div>
     </div>
   </div>
 
   <script>
     const FIREBASE_DB_URL = 'https://mansor-bd160-default-rtdb.firebaseio.com';
-    const ORDERS_URL = `${FIREBASE_DB_URL}/orders.json`;
-    const ADMIN_CODE = '1234';
+    const ORDERS_ENDPOINT = `${FIREBASE_DB_URL}/orders.json`;
+    const PASSCODE = '1234';
 
-    const ITEMS = [
+    const MENU = [
       { id: 'foul', name: 'فول', price: 15 },
       { id: 'tamiyya', name: 'طعمية', price: 10 },
       { id: 'chips', name: 'شيبسي', price: 10 },
@@ -287,133 +288,135 @@
       { id: 'moussaka', name: 'مسقعة', price: 15 }
     ];
 
-    const cart = {};
-    let ordersList = [];
-    let adminOpen = false;
-    let stream = null;
+    const selected = {};
+    let orders = [];
+    let adminVisible = false;
+    let liveSource = null;
 
-    const menuContainer = document.getElementById('menuContainer');
-    const cartContainer = document.getElementById('cartContainer');
-    const totalText = document.getElementById('totalText');
-    const nameInput = document.getElementById('nameInput');
-    const sendBtn = document.getElementById('sendBtn');
-    const statusMsg = document.getElementById('statusMsg');
-    const statusBadge = document.getElementById('statusBadge');
+    const menuList = document.getElementById('menuList');
+    const cartList = document.getElementById('cartList');
+    const cartTotal = document.getElementById('cartTotal');
+    const customerInput = document.getElementById('customerInput');
+    const submitBtn = document.getElementById('submitBtn');
+    const feedbackMsg = document.getElementById('feedbackMsg');
+    const connBadge = document.getElementById('connBadge');
 
-    const brandBtn = document.getElementById('brandBtn');
-    const authModal = document.getElementById('authModal');
-    const codeInput = document.getElementById('codeInput');
-    const codeErr = document.getElementById('codeErr');
-    const cancelCodeBtn = document.getElementById('cancelCodeBtn');
-    const okCodeBtn = document.getElementById('okCodeBtn');
+    const brandHeader = document.getElementById('brandHeader');
+    const passModal = document.getElementById('passModal');
+    const passField = document.getElementById('passField');
+    const passMsg = document.getElementById('passMsg');
+    const cancelModalBtn = document.getElementById('cancelModalBtn');
+    const confirmModalBtn = document.getElementById('confirmModalBtn');
 
-    const adminBox = document.getElementById('adminBox');
-    const summaryRow = document.getElementById('summaryRow');
-    const ordersContainer = document.getElementById('ordersContainer');
-    const hideAdminBtn = document.getElementById('hideAdminBtn');
-    const clearOrdersBtn = document.getElementById('clearOrdersBtn');
+    const adminSection = document.getElementById('adminSection');
+    const totalsWrap = document.getElementById('totalsWrap');
+    const ordersList = document.getElementById('ordersList');
+    const closeAdminBtn = document.getElementById('closeAdminBtn');
+    const deleteAllBtn = document.getElementById('deleteAllBtn');
 
-    function drawMenu() {
-      menuContainer.innerHTML = '';
-      ITEMS.forEach((item) => {
-        const qty = cart[item.id] || 0;
-        const div = document.createElement('div');
-        div.className = 'card';
-        div.innerHTML = `
-          <div class="name">${item.name}</div>
-          <div class="price">${item.price} ج</div>
-          <div class="controls">
+    function renderMenu() {
+      menuList.innerHTML = '';
+      MENU.forEach((item) => {
+        const qty = selected[item.id] || 0;
+        const card = document.createElement('div');
+        card.className = 'menu-card';
+        card.innerHTML = `
+          <div>
+            <div class="menu-title">${item.name}</div>
+            <div class="menu-price">${item.price} ج</div>
+          </div>
+          <div class="qty-box">
             <button type="button">-</button>
             <span>${qty}</span>
             <button type="button">+</button>
           </div>
         `;
-        const [minus, plus] = div.querySelectorAll('button');
-        minus.onclick = () => updateCart(item.id, -1);
-        plus.onclick = () => updateCart(item.id, 1);
-        menuContainer.appendChild(div);
+        const [dec, inc] = card.querySelectorAll('button');
+        dec.onclick = () => changeItem(item.id, -1);
+        inc.onclick = () => changeItem(item.id, 1);
+        menuList.appendChild(card);
       });
     }
 
-    function updateCart(id, diff) {
-      const next = Math.max(0, (cart[id] || 0) + diff);
-      if (next === 0) delete cart[id];
-      else cart[id] = next;
-      drawMenu();
-      drawCart();
+    function changeItem(id, delta) {
+      const next = Math.max(0, (selected[id] || 0) + delta);
+      if (next === 0) delete selected[id];
+      else selected[id] = next;
+      renderMenu();
+      renderCart();
     }
 
-    function drawCart() {
-      cartContainer.innerHTML = '';
-      let sum = 0;
-      const entries = Object.entries(cart);
+    function renderCart() {
+      cartList.innerHTML = '';
+      let total = 0;
+      const entries = Object.entries(selected);
       if (!entries.length) {
-        cartContainer.innerHTML = '<li style="color:#777;">لا توجد أصناف مختارة</li>';
-        totalText.textContent = '0 ج';
+        cartList.innerHTML = '<li style="color:#777;">السلة فارغة</li>';
+        cartTotal.textContent = '0 ج';
         return;
       }
       entries.forEach(([id, qty]) => {
-        const item = ITEMS.find((x) => x.id === id);
+        const item = MENU.find((m) => m.id === id);
         if (!item) return;
-        const line = item.price * qty;
-        sum += line;
+        const sum = item.price * qty;
+        total += sum;
         const li = document.createElement('li');
-        li.innerHTML = `<span>${item.name} × ${qty}</span><span>${line} ج</span>`;
-        cartContainer.appendChild(li);
+        li.innerHTML = `<span>${item.name} × ${qty}</span><span>${sum} ج</span>`;
+        cartList.appendChild(li);
       });
-      totalText.textContent = `${sum} ج`;
+      cartTotal.textContent = `${total} ج`;
     }
 
-    async function sendOrder() {
-      statusMsg.classList.remove('err');
-      const customerName = nameInput.value.trim();
-      const chosen = Object.entries(cart)
+    async function placeOrder() {
+      feedbackMsg.classList.remove('err');
+      const customerName = customerInput.value.trim();
+      const items = Object.entries(selected)
         .filter(([, q]) => q > 0)
         .map(([id, qty]) => {
-          const item = ITEMS.find((x) => x.id === id);
+          const item = MENU.find((m) => m.id === id);
           return { id, name: item ? item.name : id, price: item ? item.price : 0, qty };
         });
 
-      if (!chosen.length) {
-        statusMsg.textContent = 'اختر صنفاً أولاً.';
-        statusMsg.classList.add('err');
+      if (!items.length) {
+        feedbackMsg.textContent = 'اختر صنفاً واحداً على الأقل.';
+        feedbackMsg.classList.add('err');
         return;
       }
       if (!customerName) {
-        statusMsg.textContent = 'اكتب اسم العميل.';
-        statusMsg.classList.add('err');
+        feedbackMsg.textContent = 'اكتب اسم العميل.';
+        feedbackMsg.classList.add('err');
         return;
       }
 
-      const total = chosen.reduce((acc, x) => acc + x.price * x.qty, 0);
-      sendBtn.disabled = true;
+      const total = items.reduce((acc, x) => acc + x.price * x.qty, 0);
+      submitBtn.disabled = true;
       try {
-        const res = await fetch(ORDERS_URL, {
+        const res = await fetch(ORDERS_ENDPOINT, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
             customerName,
-            items: chosen,
+            items,
             total,
             createdAt: Date.now()
           })
         });
-        if (!res.ok) throw new Error('failed');
-        Object.keys(cart).forEach((k) => delete cart[k]);
-        nameInput.value = '';
-        drawMenu();
-        drawCart();
-        statusMsg.textContent = 'تم إرسال الطلب.';
-        await loadOrders();
+        if (!res.ok) throw new Error('post failed');
+        Object.keys(selected).forEach((k) => delete selected[k]);
+        customerInput.value = '';
+        renderMenu();
+        renderCart();
+        feedbackMsg.textContent = 'تم إرسال الطلب بنجاح.';
+        await fetchOrders();
       } catch (_) {
-        statusMsg.textContent = 'حدث خطأ أثناء الإرسال.';
-        statusMsg.classList.add('err');
+        feedbackMsg.textContent = 'تعذر إرسال الطلب.';
+        feedbackMsg.classList.add('err');
       } finally {
-        sendBtn.disabled = false;
+        submitBtn.disabled = false;
       }
     }
 
-    function parseOrders(raw) {
+    function normalizeData(raw) {
       if (!raw || typeof raw !== 'object') return [];
       return Object.entries(raw)
         .map(([id, val]) => ({
@@ -426,134 +429,134 @@
         .sort((a, b) => b.createdAt - a.createdAt);
     }
 
-    async function loadOrders() {
+    async function fetchOrders() {
       try {
-        const res = await fetch(ORDERS_URL);
-        if (!res.ok) throw new Error('err');
+        const res = await fetch(ORDERS_ENDPOINT);
+        if (!res.ok) throw new Error('fetch failed');
         const data = await res.json();
-        ordersList = parseOrders(data);
-        statusBadge.textContent = 'متصل';
-        if (adminOpen) drawAdmin();
+        orders = normalizeData(data);
+        connBadge.textContent = 'متصل بقاعدة البيانات';
+        if (adminVisible) renderAdmin();
       } catch (_) {
-        statusBadge.textContent = 'غير متصل';
+        connBadge.textContent = 'غير متصل';
       }
     }
 
-    function initSync() {
-      loadOrders();
-      if (stream) stream.close();
+    function startSync() {
+      fetchOrders();
+      if (liveSource) liveSource.close();
       try {
-        stream = new EventSource(ORDERS_URL);
-        stream.addEventListener('put', (e) => {
+        liveSource = new EventSource(ORDERS_ENDPOINT);
+        liveSource.addEventListener('put', (e) => {
           try {
             const parsed = JSON.parse(e.data);
             if (parsed.path === '/') {
-              ordersList = parseOrders(parsed.data);
-              statusBadge.textContent = 'متصل مباشر';
-              if (adminOpen) drawAdmin();
+              orders = normalizeData(parsed.data);
+              connBadge.textContent = 'مزامنة مباشرة نشطة';
+              if (adminVisible) renderAdmin();
             } else {
-              loadOrders();
+              fetchOrders();
             }
           } catch (_) {}
         });
-        stream.addEventListener('patch', () => loadOrders());
+        liveSource.addEventListener('patch', () => fetchOrders());
       } catch (_) {}
-      setInterval(loadOrders, 5000);
+      setInterval(fetchOrders, 5000);
     }
 
-    function drawAdmin() {
-      const totals = {};
-      ITEMS.forEach((it) => {
-        totals[it.id] = { name: it.name, count: 0 };
+    function renderAdmin() {
+      const counts = {};
+      MENU.forEach((m) => {
+        counts[m.id] = { name: m.name, qty: 0 };
       });
-      ordersList.forEach((ord) => {
+      orders.forEach((ord) => {
         ord.items.forEach((it) => {
           const q = Number(it.qty) || 0;
-          if (totals[it.id]) totals[it.id].count += q;
+          if (counts[it.id]) counts[it.id].qty += q;
           else {
             const k = it.id || it.name;
-            if (!totals[k]) totals[k] = { name: it.name || k, count: 0 };
-            totals[k].count += q;
+            if (!counts[k]) counts[k] = { name: it.name || k, qty: 0 };
+            counts[k].qty += q;
           }
         });
       });
 
-      summaryRow.innerHTML = '';
-      Object.values(totals).forEach((t) => {
-        const chip = document.createElement('div');
-        chip.className = 'summary-chip';
-        chip.textContent = `${t.name}: ${t.count}`;
-        summaryRow.appendChild(chip);
+      totalsWrap.innerHTML = '';
+      Object.values(counts).forEach((entry) => {
+        const div = document.createElement('div');
+        div.className = 'total-pill';
+        div.textContent = `${entry.name}: ${entry.qty}`;
+        totalsWrap.appendChild(div);
       });
 
-      ordersContainer.innerHTML = '';
-      if (!ordersList.length) {
-        ordersContainer.innerHTML = '<p style="color:#777;">لا توجد طلبات.</p>';
+      ordersList.innerHTML = '';
+      if (!orders.length) {
+        ordersList.innerHTML = '<p style="color:#777;">لا توجد طلبات حالياً.</p>';
         return;
       }
 
-      ordersList.forEach((ord) => {
-        const div = document.createElement('div');
-        div.className = 'order-item';
-        const time = ord.createdAt
+      orders.forEach((ord) => {
+        const box = document.createElement('div');
+        box.className = 'order-box';
+        const timeText = ord.createdAt
           ? new Date(ord.createdAt).toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' })
           : '';
-        const listHtml = ord.items.map((x) => `${x.name} × ${x.qty}`).join(' - ');
-        div.innerHTML = `
-          <div style="display:flex; justify-content:space-between; font-weight:bold; margin-bottom:4px;">
-            <span>${ord.customerName} (${ord.total} ج)</span>
-            <span style="font-size:12px; color:#666;">${time}</span>
+        const itemsText = ord.items.map((x) => `${x.name} × ${x.qty}`).join('، ');
+        box.innerHTML = `
+          <div style="display:flex; justify-content:space-between; font-weight:700; margin-bottom:4px;">
+            <span>العميل: ${ord.customerName} — الإجمالي: ${ord.total} ج</span>
+            <span style="font-size:12px; color:#666;">${timeText}</span>
           </div>
-          <div style="font-size:13px; margin-bottom:6px;">${listHtml}</div>
-          <button class="btn-del" type="button">حذف</button>
+          <div style="font-size:13px; margin-bottom:8px;">${itemsText}</div>
+          <button class="btn-danger" type="button">حذف الطلب</button>
         `;
-        div.querySelector('button').onclick = async () => {
+        box.querySelector('button').onclick = async () => {
           await fetch(`${FIREBASE_DB_URL}/orders/${ord.id}.json`, { method: 'DELETE' });
-          await loadOrders();
+          await fetchOrders();
         };
-        ordersContainer.appendChild(div);
+        ordersList.appendChild(box);
       });
     }
 
-    brandBtn.ondblclick = () => {
-      codeInput.value = '';
-      codeErr.textContent = '';
-      authModal.classList.add('open');
-      codeInput.focus();
+    brandHeader.ondblclick = () => {
+      passField.value = '';
+      passMsg.textContent = '';
+      passModal.classList.add('show');
+      passField.focus();
     };
 
-    cancelCodeBtn.onclick = () => authModal.classList.remove('open');
+    cancelModalBtn.onclick = () => passModal.classList.remove('show');
 
-    okCodeBtn.onclick = () => {
-      if (codeInput.value.trim() === ADMIN_CODE) {
-        adminOpen = true;
-        authModal.classList.remove('open');
-        adminBox.classList.add('show');
-        drawAdmin();
+    confirmModalBtn.onclick = () => {
+      if (passField.value.trim() === PASSCODE) {
+        adminVisible = true;
+        passModal.classList.remove('show');
+        adminSection.classList.add('open');
+        renderAdmin();
       } else {
-        codeErr.textContent = 'الكود غلط';
+        passMsg.textContent = 'الرمز السري غير صحيح';
       }
     };
 
-    codeInput.onkeydown = (e) => {
-      if (e.key === 'Enter') okCodeBtn.click();
+    passField.onkeydown = (e) => {
+      if (e.key === 'Enter') confirmModalBtn.click();
     };
 
-    hideAdminBtn.onclick = () => {
-      adminOpen = false;
-      adminBox.classList.remove('show');
+    closeAdminBtn.onclick = () => {
+      adminVisible = false;
+      adminSection.classList.remove('open');
     };
 
-    clearOrdersBtn.onclick = async () => {
-      await fetch(ORDERS_URL, { method: 'DELETE' });
-      await loadOrders();
+    deleteAllBtn.onclick = async () => {
+      await fetch(ORDERS_ENDPOINT, { method: 'DELETE' });
+      await fetchOrders();
     };
 
-    sendBtn.onclick = sendOrder;
+    submitBtn.onclick = placeOrder;
 
-    drawMenu();
-    drawCart();
-    initSync();
+    renderMenu();
+    renderCart();
+    startSync();
   </script>
 </body>
 </html>
