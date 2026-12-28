@@ -411,4 +411,1760 @@
       text-align: center;
       color: var(--muted);
       padding: 18px 0;
-      font-size: 0.9
+      font-size: 0.95rem;
+    }
+
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 0;
+      border-bottom: 1px solid #f2efe9;
+      gap: 10px;
+    }
+
+    .cart-item:last-child {
+      border-bottom: none;
+    }
+
+    .cart-item-info h4 {
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    .cart-item-info p {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .cart-item-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .cart-item-price {
+      font-weight: 700;
+      color: var(--primary);
+      white-space: nowrap;
+    }
+
+    .remove-btn {
+      background: none;
+      border: 1px solid #e6c8c5;
+      color: var(--danger);
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .customer-input {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 1rem;
+      outline: none;
+      transition: border-color 0.2s;
+      background: #fff;
+    }
+
+    .customer-input:focus {
+      border-color: var(--primary);
+    }
+
+    .error-msg {
+      color: var(--danger);
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-top: 6px;
+      display: none;
+    }
+
+    .total-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 18px;
+      padding: 14px 16px;
+      background: #f8f6f2;
+      border-radius: 8px;
+      font-size: 1.15rem;
+      font-weight: 800;
+    }
+
+    .submit-btn {
+      width: 100%;
+      margin-top: 16px;
+      padding: 14px;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+
+    .submit-btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .success-card {
+      display: none;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 32px 24px;
+      text-align: center;
+    }
+
+    .check-circle {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background: #e8f5ec;
+      color: #27ae60;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 14px;
+    }
+
+    .success-word {
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: #27ae60;
+      letter-spacing: 0.5px;
+      margin-bottom: 6px;
+    }
+
+    .invoice-box {
+      margin-top: 22px;
+      text-align: right;
+      border: 1px dashed #ccc5b9;
+      border-radius: 10px;
+      padding: 18px;
+      background: #fcfbf9;
+    }
+
+    .invoice-header {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+      font-size: 0.92rem;
+    }
+
+    .invoice-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 8px 0;
+      font-size: 0.95rem;
+      border-bottom: 1px solid #f0ece4;
+    }
+
+    .invoice-line:last-child {
+      border-bottom: none;
+    }
+
+    .invoice-total {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 2px solid var(--border);
+      font-weight: 800;
+      font-size: 1.1rem;
+      color: var(--primary);
+    }
+
+    .new-order-btn {
+      margin-top: 22px;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.45);
+      z-index: 200;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-box {
+      background: var(--surface);
+      padding: 24px;
+      border-radius: 12px;
+      width: 100%;
+      max-width: 360px;
+      text-align: center;
+    }
+
+    .modal-box h3 {
+      margin-bottom: 14px;
+      font-size: 1.15rem;
+    }
+
+    .modal-box input {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      text-align: center;
+      font-size: 1.2rem;
+      letter-spacing: 4px;
+      margin-bottom: 12px;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .modal-actions button {
+      flex: 1;
+      padding: 10px;
+      border-radius: 8px;
+      border: none;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .admin-panel {
+      display: none;
+    }
+
+    .admin-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .admin-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .live-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--accent);
+      background: #e8f5ec;
+      padding: 4px 12px;
+      border-radius: 20px;
+    }
+
+    .gate-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 20px;
+    }
+
+    .gate-badge.locked {
+      background: var(--warn-bg);
+      color: var(--warn-text);
+      border: 1px solid var(--warn-border);
+    }
+
+    .gate-badge.open {
+      background: #e8f5ec;
+      color: var(--accent);
+      border: 1px solid #bfe0c8;
+    }
+
+    .summary-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 18px;
+    }
+
+    .summary-title {
+      font-size: 1.02rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+      color: var(--primary);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 10px;
+    }
+
+    .summary-box {
+      background: #fcfbf9;
+      border: 1px solid #ece6dc;
+      border-radius: 10px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      cursor: pointer;
+      user-select: none;
+      transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
+    }
+
+    .summary-box:hover {
+      border-color: var(--primary);
+    }
+
+    .summary-box.selected {
+      border-color: var(--primary);
+      background: #fdf6f2;
+      box-shadow: 0 3px 10px rgba(140, 74, 39, 0.08);
+    }
+
+    .summary-box .s-name {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .summary-box .s-count {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .summary-box .s-hint {
+      font-size: 0.76rem;
+      color: var(--muted);
+      font-weight: 600;
+      line-height: 1.4;
+    }
+
+    .item-detail-panel {
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: 10px;
+      border: 1px solid #e6d8cc;
+      background: #fcfbf9;
+    }
+
+    .detail-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-weight: 800;
+      color: var(--primary);
+      font-size: 1rem;
+    }
+
+    .detail-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .detail-stat-pill {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .detail-stat-pill.bread-pill {
+      background: #fdf6f2;
+      border-color: #e1c7b6;
+      color: var(--primary);
+    }
+
+    .detail-addons-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .detail-addons-list li {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 2px;
+      border-bottom: 1px dashed #e6dfd5;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .detail-addons-list li:last-child {
+      border-bottom: none;
+    }
+
+    .sub-split {
+      color: var(--muted);
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .users-list {
+      margin-top: 10px;
+      border-top: 1px solid #f0ece4;
+      padding-top: 8px;
+    }
+
+    .user-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 6px 0;
+      border-bottom: 1px dashed #ece6dc;
+      font-size: 0.9rem;
+    }
+
+    .user-row:last-child {
+      border-bottom: none;
+    }
+
+    .order-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 12px;
+    }
+
+    .order-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 6px;
+      border-bottom: 1px solid #f0ece4;
+      padding-bottom: 8px;
+      margin-bottom: 10px;
+      font-weight: 700;
+    }
+
+    .order-meta-phone {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--muted);
+      direction: ltr;
+      text-align: right;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1 id="brandTitle" title="">مطعم منصور</h1>
+  </header>
+
+  <div class="container">
+    <!-- شاشة تسجيل الاسم والرقم -->
+    <div id="authView" class="auth-card" style="display:none;">
+      <h2>مرحباً بك في مطعم منصور</h2>
+      <p class="auth-subtitle">سجّل اسمك ورقم موبايلك أولاً للمتابعة وتقديم الطلب</p>
+
+      <div class="form-group">
+        <label for="regName">الاسم *</label>
+        <input type="text" id="regName" class="customer-input" placeholder="اكتب اسمك الكامل" autocomplete="name" />
+        <div id="regNameError" class="error-msg">يرجى كتابة اسمك أولاً.</div>
+      </div>
+
+      <div class="form-group">
+        <label for="regPhone">رقم الموبايل *</label>
+        <input type="tel" id="regPhone" class="customer-input" placeholder="01xxxxxxxxx" inputmode="tel" dir="ltr" style="text-align:right;" />
+        <div id="regPhoneError" class="error-msg">يرجى إدخال رقم موبايل مصري صحيح (11 رقم يبدأ بـ 01).</div>
+      </div>
+
+      <button type="button" id="registerBtn" class="submit-btn" style="background:var(--primary);">دخول للقائمة</button>
+    </div>
+
+    <!-- شاشة الطلب -->
+    <div id="orderView" style="display:none;">
+      <div class="user-bar">
+        <div class="user-info">
+          <strong id="currentUserName"></strong>
+          <span class="user-phone" id="currentUserPhone"></span>
+          <span id="currentUserAdminBadge" class="badge-admin" style="display:none;">أدمن</span>
+        </div>
+        <button type="button" class="switch-user-btn" onclick="openAuthView(true)">تغيير البيانات</button>
+      </div>
+
+      <div id="orderStatusBanner" class="status-banner locked"></div>
+
+      <div class="menu-list" id="menuContainer"></div>
+
+      <div class="cart-section">
+        <div class="cart-title">الطلبات المختارة</div>
+        <div id="cartItems">
+          <div class="cart-empty">لم يتم اختيار أي أصناف بعد. اضغط على الصنف المطلوب بالأعلى لإضافته.</div>
+        </div>
+
+        <div class="total-row">
+          <span>الإجمالي</span>
+          <span id="cartTotal">0 ج.م</span>
+        </div>
+
+        <div id="submitError" class="error-msg" style="margin-top:10px;"></div>
+        <button id="submitOrderBtn" class="submit-btn" disabled>تأكيد الطلب</button>
+      </div>
+    </div>
+
+    <!-- شاشة نجاح الطلب -->
+    <div id="successView" class="success-card">
+      <div class="check-circle">
+        <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="20 6 9 17 4 12"></polyline>
+        </svg>
+      </div>
+      <div class="success-word">Success</div>
+      <div style="color: var(--muted); font-size: 0.95rem;">تم تسجيل طلبك بنجاح</div>
+
+      <div class="invoice-box" id="invoiceDetails"></div>
+
+      <button class="new-order-btn" onclick="resetOrder()">طلب جديد</button>
+    </div>
+
+    <!-- لوحة الإدارة -->
+    <div id="adminView" class="admin-panel">
+      <div class="admin-top">
+        <h2>الطلبات الواردة</h2>
+        <div style="display:flex; gap:8px;">
+          <button onclick="clearAllOrders()" style="background:#f3e5e5; color:var(--danger); border:none; padding:8px 14px; border-radius:8px; font-weight:700; cursor:pointer;">مسح السجل</button>
+          <button onclick="closeAdmin()" style="background:var(--primary); color:#fff; border:none; padding:8px 14px; border-radius:8px; font-weight:700; cursor:pointer;">العودة للمنيو</button>
+        </div>
+      </div>
+
+      <div class="admin-badges">
+        <div class="live-badge">تحديث مباشر فوري من جميع الأجهزة</div>
+        <div id="adminGateBadge" class="gate-badge locked"></div>
+      </div>
+
+      <div id="itemsSummaryCard" class="summary-card"></div>
+      <div id="registeredUsersCard" class="summary-card"></div>
+      <div id="adminOrdersList"></div>
+    </div>
+  </div>
+
+  <!-- نافذة كلمة سر الإدارة -->
+  <div id="passModal" class="modal-overlay">
+    <div class="modal-box">
+      <h3>دخول الإدارة</h3>
+      <input type="password" id="adminPassInput" placeholder="••••" maxlength="10" />
+      <div id="passError" class="error-msg" style="margin-bottom:10px;">الرقم السري غير صحيح</div>
+      <div class="modal-actions">
+        <button onclick="verifyAdminPass()" style="background:var(--primary); color:#fff;">دخول</button>
+        <button onclick="closePassModal()" style="background:#eee; color:#333;">إلغاء</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const FIREBASE_DB_URL = 'https://mansor-bd160-default-rtdb.firebaseio.com';
+    const ADMIN_PHONES = ['01552342945', '01272735504'];
+    const BREAD_TYPES = [
+      { id: 'baladi', label: 'عيش بلدي', short: 'بلدي' },
+      { id: 'shami', label: 'عيش شامي', short: 'شامي' }
+    ];
+
+    const MENU_ITEMS = [
+      {
+        id: 'foul',
+        name: 'ساندوتش فول',
+        shortLabel: 'فول',
+        isSandwich: true,
+        basePrice: 10,
+        addons: [
+          { id: 'sada', label: 'سادة', price: 0, exclusive: true },
+          { id: 'zeit_har', label: 'زيت حار', price: 2 },
+          { id: 'salata', label: 'سلطة', price: 2 }
+        ]
+      },
+      {
+        id: 'taamia',
+        name: 'ساندوتش طعمية',
+        shortLabel: 'طعمية',
+        isSandwich: true,
+        basePrice: 10,
+        addons: [
+          { id: 'sada', label: 'سادة', price: 0, exclusive: true },
+          { id: 'ketchup', label: 'كاتشب', price: 2 },
+          { id: 'salata', label: 'سلطة', price: 2 },
+          { id: 'tahina', label: 'طحينة', price: 0 }
+        ]
+      },
+      {
+        id: 'chips',
+        name: 'ساندوتش بطاطس شيبسي',
+        shortLabel: 'بطاطس شيبسي',
+        isSandwich: true,
+        basePrice: 18,
+        addons: [
+          { id: 'sada', label: 'سادة', price: 0, exclusive: true },
+          { id: 'ketchup', label: 'كاتشب', price: 2 },
+          { id: 'salata', label: 'سلطة', price: 0 },
+          { id: 'tahina', label: 'طحينة', price: 0 }
+        ]
+      },
+      {
+        id: 'fries',
+        name: 'ساندوتش بطاطس صوابع',
+        shortLabel: 'بطاطس صوابع',
+        isSandwich: true,
+        basePrice: 18,
+        addons: [
+          { id: 'sada', label: 'سادة', price: 0, exclusive: true },
+          { id: 'ketchup', label: 'كاتشب', price: 2 },
+          { id: 'salata', label: 'سلطة', price: 0 },
+          { id: 'tahina', label: 'طحينة', price: 0 }
+        ]
+      },
+      {
+        id: 'moussaka',
+        name: 'مسقعة',
+        shortLabel: 'مسقعة',
+        isSandwich: false,
+        badge: 'Dorina',
+        basePrice: 12,
+        addons: []
+      },
+      {
+        id: 'baba_ghanoush',
+        name: 'بابا غنوج',
+        shortLabel: 'بابا غنوج',
+        isSandwich: false,
+        badge: 'Sandra',
+        basePrice: 15,
+        addons: []
+      }
+    ];
+
+    let activeCardId = null;
+    let itemStates = {};
+    let cart = [];
+    let liveOrders = [];
+    let registeredUsers = [];
+    let currentUser = null;
+    let orderingState = { orderingUnlocked: false, unlockedByPhone: null, unlockedByName: null, unlockedAt: null };
+    let ordersStream = null;
+    let stateStream = null;
+    let usersStream = null;
+    let selectedAdminItemKey = 'foul';
+    let showUsersList = false;
+
+    MENU_ITEMS.forEach(item => {
+      itemStates[item.id] = {
+        breadType: item.isSandwich ? 'عيش بلدي' : null,
+        selectedAddons: item.addons.length > 0 ? ['sada'] : [],
+        qty: 1
+      };
+    });
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function normalizePhone(raw) {
+      if (!raw) return '';
+      const arabicDigits = '٠١٢٣٤٥٦٧٨٩';
+      const persianDigits = '۰۱۲۳۴۵۶۷۸۹';
+      let str = String(raw).trim();
+      str = str.replace(/[٠-٩]/g, d => String(arabicDigits.indexOf(d)));
+      str = str.replace(/[۰-۹]/g, d => String(persianDigits.indexOf(d)));
+      str = str.replace(/[\s\-()]/g, '');
+      if (str.startsWith('+20')) str = '0' + str.slice(3);
+      else if (str.startsWith('0020')) str = '0' + str.slice(4);
+      else if (str.startsWith('20') && str.length === 12) str = '0' + str.slice(2);
+      return str;
+    }
+
+    function isValidEgyptianPhone(phone) {
+      return /^01[0125]\d{8}$/.test(phone);
+    }
+
+    function isAdminPhone(phone) {
+      return ADMIN_PHONES.includes(normalizePhone(phone));
+    }
+
+    function isCurrentUserAdmin() {
+      return Boolean(currentUser && isAdminPhone(currentUser.phone));
+    }
+
+    function hasAdminOrder(orders) {
+      return (orders || []).some(o => isAdminPhone(o.customerPhone));
+    }
+
+    function isOrderingUnlocked() {
+      return Boolean(orderingState && orderingState.orderingUnlocked) || hasAdminOrder(liveOrders);
+    }
+
+    function hasFirebaseConfig() {
+      return Boolean(FIREBASE_DB_URL && FIREBASE_DB_URL.startsWith('http') && !FIREBASE_DB_URL.includes('ضع_رابط'));
+    }
+
+    function getBaseUrl() {
+      return FIREBASE_DB_URL.replace(/\/+$/, '');
+    }
+
+    function getOrdersEndpoint() {
+      return `${getBaseUrl()}/mansour_orders.json`;
+    }
+
+    function getStateEndpoint() {
+      return `${getBaseUrl()}/mansour_state.json`;
+    }
+
+    function getUsersEndpoint() {
+      return `${getBaseUrl()}/mansour_users.json`;
+    }
+
+    function getUserEndpoint(phone) {
+      return `${getBaseUrl()}/mansour_users/${encodeURIComponent(phone)}.json`;
+    }
+
+    function loadSavedUser() {
+      try {
+        const raw = localStorage.getItem('mansour_user');
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        const phone = normalizePhone(parsed.phone);
+        if (parsed.name && isValidEgyptianPhone(phone)) {
+          return { name: String(parsed.name).trim(), phone };
+        }
+      } catch (e) {}
+      return null;
+    }
+
+    function saveUserLocal(user) {
+      localStorage.setItem('mansour_user', JSON.stringify(user));
+    }
+
+    async function saveUserRemote(user) {
+      const record = {
+        name: user.name,
+        phone: user.phone,
+        isAdmin: isAdminPhone(user.phone),
+        lastSeenAt: Date.now()
+      };
+
+      try {
+        const localUsers = JSON.parse(localStorage.getItem('mansour_users') || '{}');
+        localUsers[user.phone] = record;
+        localStorage.setItem('mansour_users', JSON.stringify(localUsers));
+      } catch (e) {}
+
+      if (hasFirebaseConfig()) {
+        await fetch(getUserEndpoint(user.phone), {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(record)
+        });
+      }
+    }
+
+    function openAuthView(prefill = false) {
+      document.getElementById('orderView').style.display = 'none';
+      document.getElementById('successView').style.display = 'none';
+      document.getElementById('adminView').style.display = 'none';
+      document.getElementById('authView').style.display = 'block';
+
+      document.getElementById('regNameError').style.display = 'none';
+      document.getElementById('regPhoneError').style.display = 'none';
+
+      if (prefill && currentUser) {
+        document.getElementById('regName').value = currentUser.name;
+        document.getElementById('regPhone').value = currentUser.phone;
+      }
+    }
+
+    function updateUserBar() {
+      if (!currentUser) return;
+      document.getElementById('currentUserName').textContent = currentUser.name;
+      document.getElementById('currentUserPhone').textContent = currentUser.phone;
+      document.getElementById('currentUserAdminBadge').style.display = isCurrentUserAdmin() ? 'inline-block' : 'none';
+    }
+
+    function updateOrderGateUI() {
+      const banner = document.getElementById('orderStatusBanner');
+      const submitBtn = document.getElementById('submitOrderBtn');
+      const unlocked = isOrderingUnlocked();
+      const admin = isCurrentUserAdmin();
+
+      if (unlocked) {
+        banner.className = 'status-banner open';
+        if (admin) {
+          banner.innerHTML = 'حساب أدمن — الطلبات مفتوحة الآن لجميع المستخدمين';
+        } else {
+          banner.innerHTML = 'الطلب متاح الآن — يمكنك اختيار طلبك وتأكيده';
+        }
+      } else {
+        if (admin) {
+          banner.className = 'status-banner locked';
+          banner.innerHTML = 'الطلبات مقفولة حالياً لباقي المستخدمين<small>أنت مسجل كأدمن — بمجرد إرسال طلبك الأول سيتم فتح الطلبات للجميع تلقائياً.</small>';
+        } else {
+          banner.className = 'status-banner locked';
+          banner.innerHTML = 'الطلبات غير مفتوحة بعد<small>لا يمكن إرسال أي طلب قبل أن يقوم أحد أرقام الإدارة بطلب الأوردر الأول. سيتم فتح الزر تلقائياً هنا.</small>';
+        }
+      }
+
+      const canOrder = cart.length > 0 && (admin || unlocked);
+      submitBtn.disabled = !canOrder;
+
+      if (cart.length > 0 && !admin && !unlocked) {
+        submitBtn.textContent = 'في انتظار طلب الأدمن لفتح الطلبات';
+      } else {
+        submitBtn.textContent = 'تأكيد الطلب';
+      }
+
+      updateAdminGateBadge();
+    }
+
+    function updateAdminGateBadge() {
+      const badge = document.getElementById('adminGateBadge');
+      if (!badge) return;
+      if (isOrderingUnlocked()) {
+        badge.className = 'gate-badge open';
+        const opener = orderingState.unlockedByPhone ? ` (${escapeHtml(orderingState.unlockedByPhone)})` : '';
+        badge.innerHTML = `الطلبات مفتوحة للجميع${opener}`;
+      } else {
+        badge.className = 'gate-badge locked';
+        badge.textContent = 'الطلبات مقفولة (بانتظار طلب الأدمن)';
+      }
+    }
+
+    async function handleRegister() {
+      const nameInput = document.getElementById('regName');
+      const phoneInput = document.getElementById('regPhone');
+      const nameErr = document.getElementById('regNameError');
+      const phoneErr = document.getElementById('regPhoneError');
+      const btn = document.getElementById('registerBtn');
+
+      const name = nameInput.value.trim();
+      const phone = normalizePhone(phoneInput.value);
+
+      nameErr.style.display = 'none';
+      phoneErr.style.display = 'none';
+
+      let valid = true;
+      if (!name) {
+        nameErr.style.display = 'block';
+        valid = false;
+      }
+      if (!isValidEgyptianPhone(phone)) {
+        phoneErr.style.display = 'block';
+        valid = false;
+      }
+      if (!valid) return;
+
+      btn.disabled = true;
+      btn.textContent = 'جاري التسجيل...';
+
+      currentUser = { name, phone };
+      saveUserLocal(currentUser);
+
+      try {
+        await saveUserRemote(currentUser);
+      } catch (e) {
+        // نسمح بالدخول حتى لو تعذر حفظ سجل المستخدم مؤقتاً
+      }
+
+      btn.disabled = false;
+      btn.textContent = 'دخول للقائمة';
+
+      updateUserBar();
+      document.getElementById('authView').style.display = 'none';
+      document.getElementById('orderView').style.display = 'block';
+      renderMenu();
+      renderCart();
+      updateOrderGateUI();
+      startStateSync();
+    }
+
+    document.getElementById('registerBtn').addEventListener('click', handleRegister);
+    document.getElementById('regPhone').addEventListener('keypress', (e) => {
+      if (e.key === 'Enter') handleRegister();
+    });
+    document.getElementById('regName').addEventListener('keypress', (e) => {
+      if (e.key === 'Enter') document.getElementById('regPhone').focus();
+    });
+
+    function renderMenu() {
+      const container = document.getElementById('menuContainer');
+      container.innerHTML = '';
+
+      MENU_ITEMS.forEach(item => {
+        const isActive = activeCardId === item.id;
+        const state = itemStates[item.id];
+        const isSadaSelected = state.selectedAddons.includes('sada');
+
+        const addonsExtra = state.selectedAddons.reduce((sum, aid) => {
+          const found = item.addons.find(a => a.id === aid);
+          return sum + (found ? found.price : 0);
+        }, 0);
+        const unitPrice = item.basePrice + addonsExtra;
+
+        const card = document.createElement('div');
+        card.className = 'menu-card' + (isActive ? ' active' : '');
+
+        let breadHTML = '';
+        if (item.isSandwich) {
+          breadHTML = `
+            <div class="addons-label">اختر نوع العيش:</div>
+            <div class="bread-grid">
+              ${BREAD_TYPES.map(b => `
+                <div class="bread-option ${state.breadType === b.label ? 'selected' : ''}"
+                     data-bread-item="${item.id}" data-bread-val="${b.label}">
+                  ${b.label}
+                </div>
+              `).join('')}
+            </div>
+          `;
+        }
+
+        let addonsHTML = '';
+        if (item.addons.length > 0) {
+          addonsHTML = `
+            <div class="addons-label">اختر الإضافات:</div>
+            <div class="addons-grid">
+              ${item.addons.map(addon => {
+                const selected = state.selectedAddons.includes(addon.id);
+                const muted = !addon.exclusive && isSadaSelected;
+                return `
+                  <div class="addon-option ${selected ? 'selected' : ''} ${muted ? 'muted-addon' : ''}"
+                       data-item="${item.id}" data-addon="${addon.id}">
+                    <span>${addon.label}</span>
+                    ${addon.price > 0 ? `<span class="addon-extra">+${addon.price} ج.م</span>` : ''}
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          `;
+        }
+
+        card.innerHTML = `
+          <div class="menu-header" data-card="${item.id}">
+            <div class="menu-title-wrap">
+              <span class="menu-title">${item.name}</span>
+              ${item.badge ? `<span class="badge-dorina">${item.badge}</span>` : ''}
+            </div>
+            <span class="menu-price">${item.basePrice} ج.م</span>
+          </div>
+          <div class="menu-body">
+            ${breadHTML}
+            ${addonsHTML}
+            <div class="controls-row">
+              <div class="qty-box">
+                <button type="button" class="qty-btn" data-qty-item="${item.id}" data-delta="-1">-</button>
+                <span class="qty-val">${state.qty}</span>
+                <button type="button" class="qty-btn" data-qty-item="${item.id}" data-delta="1">+</button>
+              </div>
+              <button type="button" class="add-btn" data-add-item="${item.id}">
+                إضافة (${unitPrice * state.qty} ج.م)
+              </button>
+            </div>
+          </div>
+        `;
+
+        container.appendChild(card);
+      });
+    }
+
+    document.getElementById('menuContainer').addEventListener('click', (e) => {
+      const header = e.target.closest('.menu-header');
+      if (header) {
+        const id = header.getAttribute('data-card');
+        activeCardId = (activeCardId === id) ? null : id;
+        renderMenu();
+        return;
+      }
+
+      const breadEl = e.target.closest('.bread-option');
+      if (breadEl) {
+        const itemId = breadEl.getAttribute('data-bread-item');
+        const breadVal = breadEl.getAttribute('data-bread-val');
+        if (itemStates[itemId]) {
+          itemStates[itemId].breadType = breadVal;
+          renderMenu();
+        }
+        return;
+      }
+
+      const addonEl = e.target.closest('.addon-option');
+      if (addonEl) {
+        const itemId = addonEl.getAttribute('data-item');
+        const addonId = addonEl.getAttribute('data-addon');
+        toggleAddon(itemId, addonId);
+        return;
+      }
+
+      const qtyBtn = e.target.closest('.qty-btn');
+      if (qtyBtn) {
+        const itemId = qtyBtn.getAttribute('data-qty-item');
+        const delta = Number(qtyBtn.getAttribute('data-delta'));
+        changeQty(itemId, delta);
+        return;
+      }
+
+      const addBtn = e.target.closest('.add-btn');
+      if (addBtn) {
+        const itemId = addBtn.getAttribute('data-add-item');
+        addToCart(itemId);
+      }
+    });
+
+    function toggleAddon(itemId, addonId) {
+      const item = MENU_ITEMS.find(i => i.id === itemId);
+      const state = itemStates[itemId];
+      const addon = item.addons.find(a => a.id === addonId);
+      if (!item || !state || !addon) return;
+
+      if (addon.exclusive) {
+        state.selectedAddons = ['sada'];
+      } else {
+        state.selectedAddons = state.selectedAddons.filter(a => a !== 'sada');
+        if (state.selectedAddons.includes(addonId)) {
+          state.selectedAddons = state.selectedAddons.filter(a => a !== addonId);
+        } else {
+          state.selectedAddons.push(addonId);
+        }
+        if (state.selectedAddons.length === 0) {
+          state.selectedAddons = ['sada'];
+        }
+      }
+      renderMenu();
+    }
+
+    function changeQty(itemId, delta) {
+      const state = itemStates[itemId];
+      if (!state) return;
+      state.qty = Math.max(1, state.qty + delta);
+      renderMenu();
+    }
+
+    function addToCart(itemId) {
+      const item = MENU_ITEMS.find(i => i.id === itemId);
+      const state = itemStates[itemId];
+      if (!item || !state) return;
+
+      const addonLabels = state.selectedAddons.map(aid => {
+        const found = item.addons.find(a => a.id === aid);
+        return found ? found.label : '';
+      }).filter(Boolean);
+
+      const extraPrice = state.selectedAddons.reduce((sum, aid) => {
+        const found = item.addons.find(a => a.id === aid);
+        return sum + (found ? found.price : 0);
+      }, 0);
+
+      const unitPrice = item.basePrice + extraPrice;
+      const itemNameDisplay = item.badge ? `${item.name} (${item.badge})` : item.name;
+
+      cart.push({
+        id: Date.now() + Math.random(),
+        menuId: item.id,
+        shortLabel: item.shortLabel || item.name,
+        name: itemNameDisplay,
+        isSandwich: Boolean(item.isSandwich),
+        breadType: item.isSandwich ? (state.breadType || 'عيش بلدي') : null,
+        addonsText: addonLabels.length ? addonLabels.join(' + ') : 'بدون إضافات',
+        qty: state.qty,
+        unitPrice: unitPrice,
+        totalPrice: unitPrice * state.qty
+      });
+
+      state.qty = 1;
+      state.breadType = item.isSandwich ? 'عيش بلدي' : null;
+      state.selectedAddons = item.addons.length > 0 ? ['sada'] : [];
+      activeCardId = null;
+
+      renderMenu();
+      renderCart();
+      updateOrderGateUI();
+    }
+
+    function removeCartItem(id) {
+      cart = cart.filter(c => c.id !== id);
+      renderCart();
+      updateOrderGateUI();
+    }
+
+    function renderCart() {
+      const container = document.getElementById('cartItems');
+      const totalEl = document.getElementById('cartTotal');
+
+      if (cart.length === 0) {
+        container.innerHTML = '<div class="cart-empty">لم يتم اختيار أي أصناف بعد. اضغط على الصنف المطلوب بالأعلى لإضافته.</div>';
+        totalEl.textContent = '0 ج.م';
+        updateOrderGateUI();
+        return;
+      }
+
+      let grandTotal = 0;
+      container.innerHTML = cart.map(c => {
+        grandTotal += c.totalPrice;
+        const breadBadge = c.breadType ? `<span class="badge-bread">${escapeHtml(c.breadType)}</span>` : '';
+        return `
+          <div class="cart-item">
+            <div class="cart-item-info">
+              <h4>${c.qty} × ${escapeHtml(c.name)} ${breadBadge}</h4>
+              <p>${escapeHtml(c.addonsText)}</p>
+            </div>
+            <div class="cart-item-actions">
+              <span class="cart-item-price">${c.totalPrice} ج.م</span>
+              <button type="button" class="remove-btn" onclick="removeCartItem(${c.id})">حذف</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      totalEl.textContent = `${grandTotal} ج.م`;
+      updateOrderGateUI();
+    }
+
+    async function fetchStateSnapshot() {
+      if (!hasFirebaseConfig()) {
+        try {
+          orderingState = JSON.parse(localStorage.getItem('mansour_state') || '{"orderingUnlocked":false}');
+          liveOrders = JSON.parse(localStorage.getItem('mansour_orders') || '[]');
+        } catch (e) {
+          orderingState = { orderingUnlocked: false };
+        }
+        updateOrderGateUI();
+        return;
+      }
+
+      const [stateRes, ordersRes] = await Promise.all([
+        fetch(getStateEndpoint()),
+        fetch(getOrdersEndpoint())
+      ]);
+      const stateData = await stateRes.json();
+      const ordersData = await ordersRes.json();
+
+      orderingState = (stateData && typeof stateData === 'object')
+        ? stateData
+        : { orderingUnlocked: false };
+
+      parseFirebaseOrders(ordersData, false);
+      updateOrderGateUI();
+    }
+
+    function stopStateSync() {
+      if (stateStream) {
+        stateStream.close();
+        stateStream = null;
+      }
+    }
+
+    function startStateSync() {
+      stopStateSync();
+      fetchStateSnapshot().catch(() => {});
+
+      if (!hasFirebaseConfig()) return;
+
+      const streamUrl = `${getStateEndpoint()}?accept=text/event-stream`;
+      stateStream = new EventSource(streamUrl);
+      const refresh = () => fetchStateSnapshot().catch(() => {});
+      stateStream.addEventListener('put', refresh);
+      stateStream.addEventListener('patch', refresh);
+    }
+
+    async function saveOrderRemote(orderRecord) {
+      const savedOrders = JSON.parse(localStorage.getItem('mansour_orders') || '[]');
+      savedOrders.unshift(orderRecord);
+      localStorage.setItem('mansour_orders', JSON.stringify(savedOrders));
+
+      const shouldUnlock = isAdminPhone(orderRecord.customerPhone);
+      if (shouldUnlock) {
+        const nextState = {
+          orderingUnlocked: true,
+          unlockedByPhone: orderRecord.customerPhone,
+          unlockedByName: orderRecord.customerName,
+          unlockedAt: Date.now()
+        };
+        orderingState = nextState;
+        localStorage.setItem('mansour_state', JSON.stringify(nextState));
+      }
+
+      if (hasFirebaseConfig()) {
+        const res = await fetch(getOrdersEndpoint(), {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(orderRecord)
+        });
+        if (!res.ok) throw new Error('Firebase post failed');
+
+        if (shouldUnlock) {
+          const stateRes = await fetch(getStateEndpoint(), {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(orderingState)
+          });
+          if (!stateRes.ok) throw new Error('Firebase state update failed');
+        }
+      }
+    }
+
+    document.getElementById('submitOrderBtn').addEventListener('click', async () => {
+      const submitErr = document.getElementById('submitError');
+      const submitBtn = document.getElementById('submitOrderBtn');
+      submitErr.style.display = 'none';
+
+      if (!currentUser) {
+        openAuthView();
+        return;
+      }
+      if (cart.length === 0) return;
+
+      submitBtn.disabled = true;
+
+      try {
+        await fetchStateSnapshot();
+      } catch (e) {
+        submitErr.textContent = 'تعذر التحقق من حالة فتح الطلبات. تأكد من الاتصال بالإنترنت وحاول مرة أخرى.';
+        submitErr.style.display = 'block';
+        updateOrderGateUI();
+        return;
+      }
+
+      if (!isCurrentUserAdmin() && !isOrderingUnlocked()) {
+        submitErr.textContent = 'لا يمكن إرسال الطلب قبل أن يقوم أحد أرقام الإدارة بطلب الأوردر الأول.';
+        submitErr.style.display = 'block';
+        updateOrderGateUI();
+        return;
+      }
+
+      const total = cart.reduce((sum, item) => sum + item.totalPrice, 0);
+      const now = new Date();
+      const timeString = now.toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' });
+
+      const orderRecord = {
+        id: Math.floor(1000 + Math.random() * 9000),
+        createdAt: Date.now(),
+        customerName: currentUser.name,
+        customerPhone: currentUser.phone,
+        isAdminOrder: isCurrentUserAdmin(),
+        items: [...cart],
+        total,
+        time: timeString
+      };
+
+      try {
+        await saveOrderRemote(orderRecord);
+        showInvoice(orderRecord);
+        updateOrderGateUI();
+      } catch (err) {
+        submitErr.textContent = 'تعذر إرسال الطلب للسحابة، تأكد من إعدادات Firebase والإنترنت.';
+        submitErr.style.display = 'block';
+        updateOrderGateUI();
+      }
+    });
+
+    function showInvoice(order) {
+      document.getElementById('orderView').style.display = 'none';
+      const successView = document.getElementById('successView');
+      const invoiceDetails = document.getElementById('invoiceDetails');
+
+      const unlockNotice = order.isAdminOrder
+        ? `<div style="background:#e8f5ec; color:var(--accent); padding:8px 12px; border-radius:8px; font-weight:700; font-size:0.88rem; margin-bottom:12px;">تم فتح الطلبات الآن لجميع المستخدمين بنجاح</div>`
+        : '';
+
+      invoiceDetails.innerHTML = `
+        ${unlockNotice}
+        <div class="invoice-header">
+          <span><strong>العميل:</strong> ${escapeHtml(order.customerName)} (${escapeHtml(order.customerPhone)})</span>
+          <span><strong>رقم الطلب:</strong> #${escapeHtml(order.id)}</span>
+        </div>
+        ${order.items.map(item => `
+          <div class="invoice-line">
+            <div>
+              <strong>${item.qty} × ${escapeHtml(item.name)}</strong>
+              ${item.breadType ? `<span class="badge-bread">${escapeHtml(item.breadType)}</span>` : ''}
+              <div style="font-size:0.82rem; color:var(--muted);">${escapeHtml(item.addonsText)}</div>
+            </div>
+            <span>${item.totalPrice} ج.م</span>
+          </div>
+        `).join('')}
+        <div class="invoice-total">
+          <span>الإجمالي المطلوب</span>
+          <span>${order.total} ج.م</span>
+        </div>
+      `;
+
+      successView.style.display = 'block';
+    }
+
+    function resetOrder() {
+      cart = [];
+      document.getElementById('submitError').style.display = 'none';
+      document.getElementById('successView').style.display = 'none';
+      document.getElementById('orderView').style.display = 'block';
+      renderCart();
+      updateOrderGateUI();
+    }
+
+    // دخول الإدارة بالضغط المزدوج على اسم المطعم
+    let lastTap = 0;
+    const brandTitle = document.getElementById('brandTitle');
+    brandTitle.addEventListener('dblclick', openPassModal);
+    brandTitle.addEventListener('touchend', (e) => {
+      const currentTime = new Date().getTime();
+      const tapLength = currentTime - lastTap;
+      if (tapLength < 400 && tapLength > 0) {
+        e.preventDefault();
+        openPassModal();
+      }
+      lastTap = currentTime;
+    });
+
+    function openPassModal() {
+      document.getElementById('adminPassInput').value = '';
+      document.getElementById('passError').style.display = 'none';
+      document.getElementById('passModal').style.display = 'flex';
+      document.getElementById('adminPassInput').focus();
+    }
+
+    function closePassModal() {
+      document.getElementById('passModal').style.display = 'none';
+    }
+
+    function verifyAdminPass() {
+      const val = document.getElementById('adminPassInput').value;
+      if (val === '1234') {
+        closePassModal();
+        openAdminPanel();
+      } else {
+        document.getElementById('passError').style.display = 'block';
+      }
+    }
+
+    document.getElementById('adminPassInput').addEventListener('keypress', (e) => {
+      if (e.key === 'Enter') verifyAdminPass();
+    });
+
+    function openAdminPanel() {
+      document.getElementById('authView').style.display = 'none';
+      document.getElementById('orderView').style.display = 'none';
+      document.getElementById('successView').style.display = 'none';
+      document.getElementById('adminView').style.display = 'block';
+      startRealtimeAdminSync();
+    }
+
+    function closeAdmin() {
+      stopRealtimeAdminSync();
+      document.getElementById('adminView').style.display = 'none';
+      if (currentUser) {
+        document.getElementById('orderView').style.display = 'block';
+        updateOrderGateUI();
+      } else {
+        document.getElementById('authView').style.display = 'block';
+      }
+    }
+
+    function stopRealtimeAdminSync() {
+      if (ordersStream) {
+        ordersStream.close();
+        ordersStream = null;
+      }
+      if (usersStream) {
+        usersStream.close();
+        usersStream = null;
+      }
+    }
+
+    async function fetchOrdersSnapshot() {
+      if (!hasFirebaseConfig()) {
+        liveOrders = JSON.parse(localStorage.getItem('mansour_orders') || '[]');
+        orderingState = JSON.parse(localStorage.getItem('mansour_state') || '{"orderingUnlocked":false}');
+        renderAdminOrders();
+        return;
+      }
+      const [ordersRes, stateRes] = await Promise.all([
+        fetch(getOrdersEndpoint()),
+        fetch(getStateEndpoint())
+      ]);
+      const data = await ordersRes.json();
+      const stateData = await stateRes.json();
+      orderingState = (stateData && typeof stateData === 'object')
+        ? stateData
+        : { orderingUnlocked: false };
+      parseFirebaseOrders(data, true);
+    }
+
+    async function fetchUsersSnapshot() {
+      if (!hasFirebaseConfig()) {
+        const localUsers = JSON.parse(localStorage.getItem('mansour_users') || '{}');
+        registeredUsers = Object.values(localUsers).sort((a, b) => (b.lastSeenAt || 0) - (a.lastSeenAt || 0));
+        renderRegisteredUsers();
+        return;
+      }
+      const res = await fetch(getUsersEndpoint());
+      const data = await res.json();
+      if (!data || typeof data !== 'object') {
+        registeredUsers = [];
+      } else {
+        registeredUsers = Object.values(data)
+          .filter(Boolean)
+          .sort((a, b) => (b.lastSeenAt || 0) - (a.lastSeenAt || 0));
+      }
+      renderRegisteredUsers();
+    }
+
+    function parseFirebaseOrders(data, shouldRender = true) {
+      if (!data || typeof data !== 'object') {
+        liveOrders = [];
+      } else {
+        liveOrders = Object.entries(data)
+          .map(([firebaseKey, val]) => ({ ...val, firebaseKey }))
+          .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+      }
+      if (shouldRender) renderAdminOrders();
+    }
+
+    function startRealtimeAdminSync() {
+      stopRealtimeAdminSync();
+      fetchOrdersSnapshot().catch(() => {});
+      fetchUsersSnapshot().catch(() => {});
+
+      if (!hasFirebaseConfig()) return;
+
+      ordersStream = new EventSource(`${getOrdersEndpoint()}?accept=text/event-stream`);
+      ordersStream.addEventListener('put', () => fetchOrdersSnapshot().catch(() => {}));
+      ordersStream.addEventListener('patch', () => fetchOrdersSnapshot().catch(() => {}));
+
+      usersStream = new EventSource(`${getUsersEndpoint()}?accept=text/event-stream`);
+      usersStream.addEventListener('put', () => fetchUsersSnapshot().catch(() => {}));
+      usersStream.addEventListener('patch', () => fetchUsersSnapshot().catch(() => {}));
+    }
+
+    function resolveMenuKey(item) {
+      if (item.menuId && MENU_ITEMS.some(m => m.id === item.menuId)) {
+        return item.menuId;
+      }
+      const n = item.name || '';
+      if (n.includes('فول')) return 'foul';
+      if (n.includes('طعمية')) return 'taamia';
+      if (n.includes('شيبسي')) return 'chips';
+      if (n.includes('صوابع')) return 'fries';
+      if (n.includes('مسقعة')) return 'moussaka';
+      if (n.includes('بابا غنوج')) return 'baba_ghanoush';
+      return 'other';
+    }
+
+    function normalizeBreadBucket(breadType) {
+      if (!breadType) return 'unspecified';
+      if (breadType.includes('شامي')) return 'shami';
+      if (breadType.includes('بلدي')) return 'baladi';
+      return 'unspecified';
+    }
+
+    function formatBreadSplitText(counts) {
+      const parts = [];
+      if (counts.baladi > 0) parts.push(`بلدي: ${counts.baladi}`);
+      if (counts.shami > 0) parts.push(`شامي: ${counts.shami}`);
+      if (counts.unspecified > 0) parts.push(`غير محدد: ${counts.unspecified}`);
+      return parts.join('، ');
+    }
+
+    function computeDetailedItemTotals(orders) {
+      const statsMap = {};
+      MENU_ITEMS.forEach(m => {
+        statsMap[m.id] = {
+          key: m.id,
+          label: m.shortLabel || m.name,
+          fullName: m.name,
+          isSandwich: Boolean(m.isSandwich),
+          hasAddons: m.addons.length > 0,
+          totalQty: 0,
+          baladiQty: 0,
+          shamiQty: 0,
+          unspecifiedBreadQty: 0,
+          sadaQty: 0,
+          sadaBread: { baladi: 0, shami: 0, unspecified: 0 },
+          addonsQty: 0,
+          addonsBreakdown: {}
+        };
+      });
+
+      orders.forEach(order => {
+        (order.items || []).forEach(item => {
+          const qty = Number(item.qty) || 0;
+          if (qty <= 0) return;
+          const key = resolveMenuKey(item);
+          if (!statsMap[key]) return;
+
+          const entry = statsMap[key];
+          entry.totalQty += qty;
+
+          const breadBucket = normalizeBreadBucket(item.breadType);
+          if (entry.isSandwich) {
+            if (breadBucket === 'baladi') entry.baladiQty += qty;
+            else if (breadBucket === 'shami') entry.shamiQty += qty;
+            else entry.unspecifiedBreadQty += qty;
+          }
+
+          const rawAddons = (item.addonsText || '').trim();
+          const hasNoAddons = !rawAddons || rawAddons === 'بدون إضافات';
+          const parts = hasNoAddons
+            ? []
+            : rawAddons.split('+').map(s => s.trim()).filter(Boolean);
+
+          const isOnlySada = parts.length === 1 && parts[0] === 'سادة';
+
+          if (hasNoAddons || isOnlySada) {
+            entry.sadaQty += qty;
+            entry.sadaBread[breadBucket] += qty;
+          } else {
+            entry.addonsQty += qty;
+            const realAddons = parts.filter(p => p !== 'سادة');
+            const labelToShow = realAddons.length ? realAddons.join(' + ') : rawAddons;
+            if (!entry.addonsBreakdown[labelToShow]) {
+              entry.addonsBreakdown[labelToShow] = { total: 0, baladi: 0, shami: 0, unspecified: 0 };
+            }
+            entry.addonsBreakdown[labelToShow].total += qty;
+            entry.addonsBreakdown[labelToShow][breadBucket] += qty;
+          }
+        });
+      });
+
+      return Object.values(statsMap);
+    }
+
+    function selectAdminItem(key) {
+      selectedAdminItemKey = key;
+      renderAdminOrders();
+    }
+
+    function toggleUsersList() {
+      showUsersList = !showUsersList;
+      renderRegisteredUsers();
+    }
+
+    function renderRegisteredUsers() {
+      const card = document.getElementById('registeredUsersCard');
+      if (!card) return;
+
+      const listHtml = showUsersList
+        ? (registeredUsers.length
+          ? `<div class="users-list">${registeredUsers.map(u => `
+              <div class="user-row">
+                <div>
+                  <strong>${escapeHtml(u.name || 'بدون اسم')}</strong>
+                  ${isAdminPhone(u.phone) ? '<span class="badge-admin" style="margin-right:6px;">أدمن</span>' : ''}
+                </div>
+                <span class="user-phone">${escapeHtml(u.phone || '')}</span>
+              </div>
+            `).join('')}</div>`
+          : `<div class="cart-empty" style="padding:10px 0;">لا يوجد مستخدمون مسجلون بعد.</div>`)
+        : '';
+
+      card.innerHTML = `
+        <div class="summary-title" style="margin-bottom:0; cursor:pointer;" onclick="toggleUsersList()">
+          <span>المستخدمون المسجلون (${registeredUsers.length})</span>
+          <span style="font-size:0.84rem; color:var(--muted);">${showUsersList ? 'إخفاء ▲' : 'عرض الأسماء والأرقام ▼'}</span>
+        </div>
+        ${listHtml}
+      `;
+    }
+
+    function renderAdminOrders() {
+      updateAdminGateBadge();
+
+      const summaryEl = document.getElementById('itemsSummaryCard');
+      const list = document.getElementById('adminOrdersList');
+
+      const totals = computeDetailedItemTotals(liveOrders);
+      const activeDetail = totals.find(t => t.key === selectedAdminItemKey) || totals[0];
+
+      const addonEntries = activeDetail ? Object.entries(activeDetail.addonsBreakdown) : [];
+      const detailRows = [];
+
+      if (activeDetail && activeDetail.hasAddons && activeDetail.sadaQty > 0) {
+        const split = activeDetail.isSandwich ? formatBreadSplitText(activeDetail.sadaBread) : '';
+        detailRows.push(`
+          <li>
+            <span>سادة ${split ? `<span class="sub-split">(${split})</span>` : ''}</span>
+            <span>${activeDetail.sadaQty}</span>
+          </li>
+        `);
+      }
+
+      addonEntries.forEach(([name, info]) => {
+        const split = activeDetail.isSandwich ? formatBreadSplitText(info) : '';
+        detailRows.push(`
+          <li>
+            <span>${escapeHtml(name)} ${split ? `<span class="sub-split">(${split})</span>` : ''}</span>
+            <span>${info.total}</span>
+          </li>
+        `);
+      });
+
+      const addonListHtml = detailRows.length
+        ? `<ul class="detail-addons-list">${detailRows.join('')}</ul>`
+        : `<div style="font-size:0.86rem; color:var(--muted);">لا توجد طلبات مسجلة على هذا الصنف حالياً.</div>`;
+
+      summaryEl.innerHTML = `
+        <div class="summary-title">إجمالي المطلوب من كل صنف (اضغط على أي صنف للتفاصيل)</div>
+        <div class="summary-grid">
+          ${totals.map(t => `
+            <div class="summary-box ${t.key === activeDetail.key ? 'selected' : ''}" onclick="selectAdminItem('${t.key}')">
+              <span class="s-name">${t.label}</span>
+              <span class="s-count">${t.totalQty}</span>
+              ${t.isSandwich ? `<span class="s-hint">بلدي: ${t.baladiQty} | شامي: ${t.shamiQty}</span>` : ''}
+              ${t.hasAddons ? `<span class="s-hint">سادة: ${t.sadaQty} | إضافات: ${t.addonsQty}</span>` : ''}
+            </div>
+          `).join('')}
+        </div>
+
+        ${activeDetail ? `
+          <div class="item-detail-panel" id="selectedItemDetail">
+            <div class="detail-head">
+              <span>تفاصيل: ${activeDetail.fullName}</span>
+              <span>الإجمالي: ${activeDetail.totalQty}</span>
+            </div>
+            <div class="detail-stats">
+              ${activeDetail.isSandwich ? `
+                <span class="detail-stat-pill bread-pill">عيش بلدي: ${activeDetail.baladiQty}</span>
+                <span class="detail-stat-pill bread-pill">عيش شامي: ${activeDetail.shamiQty}</span>
+                ${activeDetail.unspecifiedBreadQty > 0 ? `<span class="detail-stat-pill">غير محدد: ${activeDetail.unspecifiedBreadQty}</span>` : ''}
+              ` : ''}
+              ${activeDetail.hasAddons ? `
+                <span class="detail-stat-pill">سادة: ${activeDetail.sadaQty}</span>
+                <span class="detail-stat-pill">بالإضافات: ${activeDetail.addonsQty}</span>
+              ` : ''}
+            </div>
+            ${activeDetail.hasAddons ? `
+              <div style="font-size:0.86rem; font-weight:700; color:var(--muted); margin-bottom:6px;">التفصيل حسب الإضافات والعيش:</div>
+              ${addonListHtml}
+            ` : ''}
+          </div>
+        ` : ''}
+      `;
+
+      renderRegisteredUsers();
+
+      if (!liveOrders.length) {
+        list.innerHTML = '<div class="cart-empty">لا توجد طلبات حتى الآن.</div>';
+        return;
+      }
+
+      list.innerHTML = liveOrders.map(order => `
+        <div class="order-card">
+          <div class="order-card-head">
+            <div>
+              <span>العميل: ${escapeHtml(order.customerName || 'بدون اسم')} (#${escapeHtml(order.id || '')})</span>
+              ${(order.isAdminOrder || isAdminPhone(order.customerPhone)) ? '<span class="badge-admin" style="margin-right:6px;">أدمن</span>' : ''}
+              ${order.customerPhone ? `<span class="order-meta-phone">${escapeHtml(order.customerPhone)}</span>` : ''}
+            </div>
+            <span>${escapeHtml(order.time || '')} — ${order.total || 0} ج.م</span>
+          </div>
+          ${(order.items || []).map(item => `
+            <div class="invoice-line">
+              <div>
+                <strong>${item.qty} × ${escapeHtml(item.name)}</strong>
+                ${item.breadType ? `<span class="badge-bread">${escapeHtml(item.breadType)}</span>` : ''}
+                <div style="font-size:0.82rem; color:var(--muted);">${escapeHtml(item.addonsText || '')}</div>
+              </div>
+              <span>${item.totalPrice || 0} ج.م</span>
+            </div>
+          `).join('')}
+        </div>
+      `).join('');
+    }
+
+    async function clearAllOrders() {
+      if (!confirm('هل تريد مسح جميع الطلبات وإعادة قفل الطلبات لحين طلب الأدمن مرة أخرى؟')) {
+        return;
+      }
+
+      const resetState = {
+        orderingUnlocked: false,
+        unlockedByPhone: null,
+        unlockedByName: null,
+        unlockedAt: null
+      };
+
+      localStorage.removeItem('mansour_orders');
+      localStorage.setItem('mansour_state', JSON.stringify(resetState));
+
+      if (hasFirebaseConfig()) {
+        await Promise.all([
+          fetch(getOrdersEndpoint(), { method: 'DELETE' }),
+          fetch(getStateEndpoint(), {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(resetState)
+          })
+        ]);
+      }
+
+      orderingState = resetState;
+      liveOrders = [];
+      renderAdminOrders();
+      updateOrderGateUI();
+    }
+
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden && document.getElementById('orderView').style.display !== 'none') {
+        fetchStateSnapshot().catch(() => {});
+      }
+    });
+
+    // تهيئة الصفحة
+    (function init() {
+      renderMenu();
+      currentUser = loadSavedUser();
+      if (currentUser) {
+        updateUserBar();
+        document.getElementById('authView').style.display = 'none';
+        document.getElementById('orderView').style.display = 'block';
+        renderCart();
+        updateOrderGateUI();
+        startStateSync();
+      } else {
+        openAuthView();
+      }
+    })();
+  </script>
+</body>
+</html>
