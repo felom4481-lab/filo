@@ -16,6 +16,9 @@
       --muted: #6b6b6b;
       --border: #e5e0d8;
       --danger: #c0392b;
+      --warn-bg: #fff8ea;
+      --warn-border: #edd095;
+      --warn-text: #855a0c;
     }
 
     * {
@@ -57,6 +60,121 @@
       max-width: 680px;
       margin: 24px auto;
       padding: 0 16px;
+    }
+
+    /* شاشة التسجيل */
+    .auth-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px 22px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.03);
+    }
+
+    .auth-card h2 {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 6px;
+      text-align: center;
+    }
+
+    .auth-subtitle {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-bottom: 22px;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.95rem;
+      margin-bottom: 6px;
+    }
+
+    /* شريط المستخدم الحالي */
+    .user-bar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 16px;
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .user-info {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 0.94rem;
+    }
+
+    .user-phone {
+      color: var(--muted);
+      font-weight: 600;
+      direction: ltr;
+      display: inline-block;
+    }
+
+    .switch-user-btn {
+      background: #f4f1ec;
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 5px 12px;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .badge-admin {
+      background: #fdf0e8;
+      color: var(--primary);
+      border: 1px solid #e6c6b2;
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+
+    /* شريط حالة فتح/قفل الطلبات */
+    .status-banner {
+      border-radius: 12px;
+      padding: 12px 16px;
+      margin-bottom: 18px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      border: 1px solid transparent;
+    }
+
+    .status-banner.locked {
+      background: var(--warn-bg);
+      border-color: var(--warn-border);
+      color: var(--warn-text);
+    }
+
+    .status-banner.open {
+      background: #e8f5ec;
+      border-color: #bfe0c8;
+      color: var(--accent);
+    }
+
+    .status-banner small {
+      display: block;
+      font-weight: 600;
+      font-size: 0.82rem;
+      opacity: 0.9;
+      margin-top: 2px;
     }
 
     .menu-list {
@@ -110,6 +228,18 @@
       letter-spacing: 0.4px;
     }
 
+    .badge-bread {
+      display: inline-block;
+      background-color: #f3ece4;
+      color: var(--primary);
+      border: 1px solid #e1d2c2;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 1px 8px;
+      border-radius: 6px;
+      margin-right: 4px;
+    }
+
     .menu-price {
       font-weight: 700;
       color: var(--primary);
@@ -132,6 +262,36 @@
       font-weight: 700;
       color: var(--muted);
       margin: 14px 0 10px;
+    }
+
+    /* اختيار العيش */
+    .bread-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .bread-option {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.94rem;
+      font-weight: 700;
+      transition: all 0.15s;
+      user-select: none;
+      touch-action: manipulation;
+    }
+
+    .bread-option.selected {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
     }
 
     .addons-grid {
@@ -251,1093 +411,4 @@
       text-align: center;
       color: var(--muted);
       padding: 18px 0;
-      font-size: 0.95rem;
-    }
-
-    .cart-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 12px 0;
-      border-bottom: 1px solid #f2efe9;
-      gap: 10px;
-    }
-
-    .cart-item:last-child {
-      border-bottom: none;
-    }
-
-    .cart-item-info h4 {
-      font-size: 1rem;
-      font-weight: 700;
-    }
-
-    .cart-item-info p {
-      font-size: 0.85rem;
-      color: var(--muted);
-    }
-
-    .cart-item-actions {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .cart-item-price {
-      font-weight: 700;
-      color: var(--primary);
-      white-space: nowrap;
-    }
-
-    .remove-btn {
-      background: none;
-      border: 1px solid #e6c8c5;
-      color: var(--danger);
-      padding: 4px 10px;
-      border-radius: 6px;
-      font-size: 0.8rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .customer-box {
-      margin-top: 18px;
-      padding-top: 16px;
-      border-top: 1px solid var(--border);
-    }
-
-    .customer-box label {
-      display: block;
-      font-weight: 700;
-      font-size: 0.95rem;
-      margin-bottom: 6px;
-    }
-
-    .customer-input {
-      width: 100%;
-      padding: 12px 14px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      font-size: 1rem;
-      outline: none;
-      transition: border-color 0.2s;
-    }
-
-    .customer-input:focus {
-      border-color: var(--primary);
-    }
-
-    .error-msg {
-      color: var(--danger);
-      font-size: 0.85rem;
-      font-weight: 600;
-      margin-top: 6px;
-      display: none;
-    }
-
-    .total-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-top: 18px;
-      padding: 14px 16px;
-      background: #f8f6f2;
-      border-radius: 8px;
-      font-size: 1.15rem;
-      font-weight: 800;
-    }
-
-    .submit-btn {
-      width: 100%;
-      margin-top: 16px;
-      padding: 14px;
-      background: var(--accent);
-      color: #fff;
-      border: none;
-      border-radius: 10px;
-      font-size: 1.08rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: opacity 0.2s;
-    }
-
-    .submit-btn:disabled {
-      opacity: 0.5;
-      cursor: not-allowed;
-    }
-
-    .success-card {
-      display: none;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 32px 24px;
-      text-align: center;
-    }
-
-    .check-circle {
-      width: 72px;
-      height: 72px;
-      border-radius: 50%;
-      background: #e8f5ec;
-      color: #27ae60;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin: 0 auto 14px;
-    }
-
-    .success-word {
-      font-size: 1.75rem;
-      font-weight: 800;
-      color: #27ae60;
-      letter-spacing: 0.5px;
-      margin-bottom: 6px;
-    }
-
-    .invoice-box {
-      margin-top: 22px;
-      text-align: right;
-      border: 1px dashed #ccc5b9;
-      border-radius: 10px;
-      padding: 18px;
-      background: #fcfbf9;
-    }
-
-    .invoice-header {
-      display: flex;
-      justify-content: space-between;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 10px;
-      margin-bottom: 12px;
-      font-size: 0.92rem;
-    }
-
-    .invoice-line {
-      display: flex;
-      justify-content: space-between;
-      padding: 7px 0;
-      font-size: 0.95rem;
-      border-bottom: 1px solid #f0ece4;
-    }
-
-    .invoice-line:last-child {
-      border-bottom: none;
-    }
-
-    .invoice-total {
-      display: flex;
-      justify-content: space-between;
-      margin-top: 12px;
-      padding-top: 12px;
-      border-top: 2px solid var(--border);
-      font-weight: 800;
-      font-size: 1.1rem;
-      color: var(--primary);
-    }
-
-    .new-order-btn {
-      margin-top: 22px;
-      background: var(--primary);
-      color: #fff;
-      border: none;
-      padding: 12px 24px;
-      border-radius: 8px;
-      font-weight: 700;
-      font-size: 1rem;
-      cursor: pointer;
-    }
-
-    .modal-overlay {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(0,0,0,0.45);
-      z-index: 200;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-    }
-
-    .modal-box {
-      background: var(--surface);
-      padding: 24px;
-      border-radius: 12px;
-      width: 100%;
-      max-width: 360px;
-      text-align: center;
-    }
-
-    .modal-box h3 {
-      margin-bottom: 14px;
-      font-size: 1.15rem;
-    }
-
-    .modal-box input {
-      width: 100%;
-      padding: 10px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      text-align: center;
-      font-size: 1.2rem;
-      letter-spacing: 4px;
-      margin-bottom: 12px;
-    }
-
-    .modal-actions {
-      display: flex;
-      gap: 8px;
-    }
-
-    .modal-actions button {
-      flex: 1;
-      padding: 10px;
-      border-radius: 8px;
-      border: none;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .admin-panel {
-      display: none;
-    }
-
-    .admin-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 16px;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .live-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 0.85rem;
-      font-weight: 700;
-      color: var(--accent);
-      background: #e8f5ec;
-      padding: 4px 10px;
-      border-radius: 20px;
-      margin-bottom: 14px;
-    }
-
-    .summary-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 16px;
-      margin-bottom: 18px;
-    }
-
-    .summary-title {
-      font-size: 1.05rem;
-      font-weight: 800;
-      margin-bottom: 12px;
-      color: var(--primary);
-    }
-
-    .summary-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
-      gap: 10px;
-    }
-
-    .summary-box {
-      background: #fcfbf9;
-      border: 1px solid #ece6dc;
-      border-radius: 10px;
-      padding: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      cursor: pointer;
-      user-select: none;
-      transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
-    }
-
-    .summary-box:hover {
-      border-color: var(--primary);
-    }
-
-    .summary-box.selected {
-      border-color: var(--primary);
-      background: #fdf6f2;
-      box-shadow: 0 3px 10px rgba(140, 74, 39, 0.08);
-    }
-
-    .summary-box .s-name {
-      font-size: 0.9rem;
-      font-weight: 700;
-      color: var(--text);
-    }
-
-    .summary-box .s-count {
-      font-size: 1.25rem;
-      font-weight: 800;
-      color: var(--primary);
-    }
-
-    .summary-box .s-hint {
-      font-size: 0.75rem;
-      color: var(--muted);
-      font-weight: 600;
-    }
-
-    .item-detail-panel {
-      margin-top: 14px;
-      padding: 14px;
-      border-radius: 10px;
-      border: 1px solid #e6d8cc;
-      background: #fcfbf9;
-    }
-
-    .detail-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 10px;
-      font-weight: 800;
-      color: var(--primary);
-      font-size: 1rem;
-    }
-
-    .detail-stats {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 10px;
-    }
-
-    .detail-stat-pill {
-      background: #ffffff;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 6px 12px;
-      font-size: 0.9rem;
-      font-weight: 700;
-    }
-
-    .detail-addons-list {
-      list-style: none;
-      padding: 0;
-      margin: 0;
-    }
-
-    .detail-addons-list li {
-      display: flex;
-      justify-content: space-between;
-      padding: 6px 2px;
-      border-bottom: 1px dashed #e6dfd5;
-      font-size: 0.9rem;
-      font-weight: 600;
-    }
-
-    .detail-addons-list li:last-child {
-      border-bottom: none;
-    }
-
-    .order-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 16px;
-      margin-bottom: 12px;
-    }
-
-    .order-card-head {
-      display: flex;
-      justify-content: space-between;
-      border-bottom: 1px solid #f0ece4;
-      padding-bottom: 8px;
-      margin-bottom: 10px;
-      font-weight: 700;
-    }
-  </style>
-</head>
-<body>
-
-  <header>
-    <h1 id="brandTitle" title="">مطعم منصور</h1>
-  </header>
-
-  <div class="container">
-    <div id="orderView">
-      <div class="menu-list" id="menuContainer"></div>
-
-      <div class="cart-section">
-        <div class="cart-title">الطلبات المختارة</div>
-        <div id="cartItems">
-          <div class="cart-empty">لم يتم اختيار أي أصناف بعد. اضغط على الصنف المطلوب بالأعلى لإضافته.</div>
-        </div>
-
-        <div class="customer-box">
-          <label for="customerName">اسم العميل *</label>
-          <input type="text" id="customerName" class="customer-input" placeholder="اكتب اسمك هنا لتأكيد الطلب" />
-          <div id="nameError" class="error-msg">يرجى كتابة اسم العميل أولاً قبل تأكيد الطلب.</div>
-        </div>
-
-        <div class="total-row">
-          <span>الإجمالي</span>
-          <span id="cartTotal">0 ج.م</span>
-        </div>
-
-        <button id="submitOrderBtn" class="submit-btn" disabled>تأكيد الطلب</button>
-      </div>
-    </div>
-
-    <div id="successView" class="success-card">
-      <div class="check-circle">
-        <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-          <polyline points="20 6 9 17 4 12"></polyline>
-        </svg>
-      </div>
-      <div class="success-word">Success</div>
-      <div style="color: var(--muted); font-size: 0.95rem;">تم تسجيل طلبك بنجاح</div>
-
-      <div class="invoice-box" id="invoiceDetails"></div>
-
-      <button class="new-order-btn" onclick="resetOrder()">طلب جديد</button>
-    </div>
-
-    <div id="adminView" class="admin-panel">
-      <div class="admin-top">
-        <h2>الطلبات الواردة</h2>
-        <div style="display:flex; gap:8px;">
-          <button onclick="clearAllOrders()" style="background:#f3e5e5; color:var(--danger); border:none; padding:8px 14px; border-radius:8px; font-weight:700; cursor:pointer;">مسح السجل</button>
-          <button onclick="closeAdmin()" style="background:var(--primary); color:#fff; border:none; padding:8px 14px; border-radius:8px; font-weight:700; cursor:pointer;">العودة للمنيو</button>
-        </div>
-      </div>
-
-      <div class="live-badge">تحديث مباشر فوري من جميع الأجهزة</div>
-
-      <div id="itemsSummaryCard" class="summary-card"></div>
-      <div id="adminOrdersList"></div>
-    </div>
-  </div>
-
-  <div id="passModal" class="modal-overlay">
-    <div class="modal-box">
-      <h3>دخول الإدارة</h3>
-      <input type="password" id="adminPassInput" placeholder="••••" maxlength="10" />
-      <div id="passError" class="error-msg" style="margin-bottom:10px;">الرقم السري غير صحيح</div>
-      <div class="modal-actions">
-        <button onclick="verifyAdminPass()" style="background:var(--primary); color:#fff;">دخول</button>
-        <button onclick="closePassModal()" style="background:#eee; color:#333;">إلغاء</button>
-      </div>
-    </div>
-  </div>
-
-  <script>
-    const FIREBASE_DB_URL = 'https://mansor-bd160-default-rtdb.firebaseio.com';
-
-    const MENU_ITEMS = [
-      {
-        id: 'foul',
-        name: 'ساندوتش فول',
-        shortLabel: 'فول',
-        basePrice: 10,
-        addons: [
-          { id: 'sada', label: 'سادة', price: 0, exclusive: true },
-          { id: 'zeit_har', label: 'زيت حار', price: 2 },
-          { id: 'salata', label: 'سلطة', price: 2 }
-        ]
-      },
-      {
-        id: 'taamia',
-        name: 'ساندوتش طعمية',
-        shortLabel: 'طعمية',
-        basePrice: 10,
-        addons: [
-          { id: 'sada', label: 'سادة', price: 0, exclusive: true },
-          { id: 'ketchup', label: 'كاتشب', price: 2 },
-          { id: 'salata', label: 'سلطة', price: 2 },
-          { id: 'tahina', label: 'طحينة', price: 0 }
-        ]
-      },
-      {
-        id: 'chips',
-        name: 'ساندوتش بطاطس شيبسي',
-        shortLabel: 'بطاطس شيبسي',
-        basePrice: 18,
-        addons: [
-          { id: 'sada', label: 'سادة', price: 0, exclusive: true },
-          { id: 'ketchup', label: 'كاتشب', price: 2 },
-          { id: 'salata', label: 'سلطة', price: 0 },
-          { id: 'tahina', label: 'طحينة', price: 0 }
-        ]
-      },
-      {
-        id: 'fries',
-        name: 'ساندوتش بطاطس صوابع',
-        shortLabel: 'بطاطس صوابع',
-        basePrice: 18,
-        addons: [
-          { id: 'sada', label: 'سادة', price: 0, exclusive: true },
-          { id: 'ketchup', label: 'كاتشب', price: 2 },
-          { id: 'salata', label: 'سلطة', price: 0 },
-          { id: 'tahina', label: 'طحينة', price: 0 }
-        ]
-      },
-      {
-        id: 'moussaka',
-        name: 'مسقعة',
-        shortLabel: 'مسقعة',
-        badge: 'Dorina',
-        basePrice: 12,
-        addons: []
-      }
-    ];
-
-    let activeCardId = null;
-    let itemStates = {};
-    let cart = [];
-    let liveOrders = [];
-    let liveStream = null;
-    let selectedAdminItemKey = 'foul';
-
-    MENU_ITEMS.forEach(item => {
-      itemStates[item.id] = {
-        selectedAddons: item.addons.length > 0 ? ['sada'] : [],
-        qty: 1
-      };
-    });
-
-    function hasFirebaseConfig() {
-      return Boolean(FIREBASE_DB_URL && FIREBASE_DB_URL.startsWith('http') && !FIREBASE_DB_URL.includes('ضع_رابط'));
-    }
-
-    function getOrdersEndpoint() {
-      return `${FIREBASE_DB_URL.replace(/\/+$/, '')}/mansour_orders.json`;
-    }
-
-    function renderMenu() {
-      const container = document.getElementById('menuContainer');
-      container.innerHTML = '';
-
-      MENU_ITEMS.forEach(item => {
-        const isActive = activeCardId === item.id;
-        const state = itemStates[item.id];
-        const isSadaSelected = state.selectedAddons.includes('sada');
-
-        const addonsExtra = state.selectedAddons.reduce((sum, aid) => {
-          const found = item.addons.find(a => a.id === aid);
-          return sum + (found ? found.price : 0);
-        }, 0);
-        const unitPrice = item.basePrice + addonsExtra;
-
-        const card = document.createElement('div');
-        card.className = 'menu-card' + (isActive ? ' active' : '');
-
-        let addonsHTML = '';
-        if (item.addons.length > 0) {
-          addonsHTML = `
-            <div class="addons-label">اختر الإضافات:</div>
-            <div class="addons-grid">
-              ${item.addons.map(addon => {
-                const selected = state.selectedAddons.includes(addon.id);
-                const muted = !addon.exclusive && isSadaSelected;
-                return `
-                  <div class="addon-option ${selected ? 'selected' : ''} ${muted ? 'muted-addon' : ''}"
-                       data-item="${item.id}" data-addon="${addon.id}">
-                    <span>${addon.label}</span>
-                    ${addon.price > 0 ? `<span class="addon-extra">+${addon.price} ج.م</span>` : ''}
-                  </div>
-                `;
-              }).join('')}
-            </div>
-          `;
-        }
-
-        card.innerHTML = `
-          <div class="menu-header" data-card="${item.id}">
-            <div class="menu-title-wrap">
-              <span class="menu-title">${item.name}</span>
-              ${item.badge ? `<span class="badge-dorina">${item.badge}</span>` : ''}
-            </div>
-            <span class="menu-price">${item.basePrice} ج.م</span>
-          </div>
-          <div class="menu-body">
-            ${addonsHTML}
-            <div class="controls-row">
-              <div class="qty-box">
-                <button type="button" class="qty-btn" data-qty-item="${item.id}" data-delta="-1">-</button>
-                <span class="qty-val">${state.qty}</span>
-                <button type="button" class="qty-btn" data-qty-item="${item.id}" data-delta="1">+</button>
-              </div>
-              <button type="button" class="add-btn" data-add-item="${item.id}">
-                إضافة (${unitPrice * state.qty} ج.م)
-              </button>
-            </div>
-          </div>
-        `;
-
-        container.appendChild(card);
-      });
-    }
-
-    document.getElementById('menuContainer').addEventListener('click', (e) => {
-      const header = e.target.closest('.menu-header');
-      if (header) {
-        const id = header.getAttribute('data-card');
-        activeCardId = (activeCardId === id) ? null : id;
-        renderMenu();
-        return;
-      }
-
-      const addonEl = e.target.closest('.addon-option');
-      if (addonEl) {
-        const itemId = addonEl.getAttribute('data-item');
-        const addonId = addonEl.getAttribute('data-addon');
-        toggleAddon(itemId, addonId);
-        return;
-      }
-
-      const qtyBtn = e.target.closest('.qty-btn');
-      if (qtyBtn) {
-        const itemId = qtyBtn.getAttribute('data-qty-item');
-        const delta = Number(qtyBtn.getAttribute('data-delta'));
-        changeQty(itemId, delta);
-        return;
-      }
-
-      const addBtn = e.target.closest('.add-btn');
-      if (addBtn) {
-        const itemId = addBtn.getAttribute('data-add-item');
-        addToCart(itemId);
-      }
-    });
-
-    function toggleAddon(itemId, addonId) {
-      const item = MENU_ITEMS.find(i => i.id === itemId);
-      const state = itemStates[itemId];
-      const addon = item.addons.find(a => a.id === addonId);
-      if (!item || !state || !addon) return;
-
-      if (addon.exclusive) {
-        state.selectedAddons = ['sada'];
-      } else {
-        state.selectedAddons = state.selectedAddons.filter(a => a !== 'sada');
-        if (state.selectedAddons.includes(addonId)) {
-          state.selectedAddons = state.selectedAddons.filter(a => a !== addonId);
-        } else {
-          state.selectedAddons.push(addonId);
-        }
-        if (state.selectedAddons.length === 0) {
-          state.selectedAddons = ['sada'];
-        }
-      }
-      renderMenu();
-    }
-
-    function changeQty(itemId, delta) {
-      const state = itemStates[itemId];
-      if (!state) return;
-      state.qty = Math.max(1, state.qty + delta);
-      renderMenu();
-    }
-
-    function addToCart(itemId) {
-      const item = MENU_ITEMS.find(i => i.id === itemId);
-      const state = itemStates[itemId];
-      if (!item || !state) return;
-
-      const addonLabels = state.selectedAddons.map(aid => {
-        const found = item.addons.find(a => a.id === aid);
-        return found ? found.label : '';
-      }).filter(Boolean);
-
-      const extraPrice = state.selectedAddons.reduce((sum, aid) => {
-        const found = item.addons.find(a => a.id === aid);
-        return sum + (found ? found.price : 0);
-      }, 0);
-
-      const unitPrice = item.basePrice + extraPrice;
-      const itemNameDisplay = item.badge ? `${item.name} (${item.badge})` : item.name;
-
-      cart.push({
-        id: Date.now() + Math.random(),
-        menuId: item.id,
-        shortLabel: item.shortLabel || item.name,
-        name: itemNameDisplay,
-        addonsText: addonLabels.length ? addonLabels.join(' + ') : 'بدون إضافات',
-        qty: state.qty,
-        unitPrice: unitPrice,
-        totalPrice: unitPrice * state.qty
-      });
-
-      state.qty = 1;
-      state.selectedAddons = item.addons.length > 0 ? ['sada'] : [];
-      activeCardId = null;
-
-      renderMenu();
-      renderCart();
-    }
-
-    function removeCartItem(id) {
-      cart = cart.filter(c => c.id !== id);
-      renderCart();
-    }
-
-    function renderCart() {
-      const container = document.getElementById('cartItems');
-      const totalEl = document.getElementById('cartTotal');
-      const submitBtn = document.getElementById('submitOrderBtn');
-
-      if (cart.length === 0) {
-        container.innerHTML = '<div class="cart-empty">لم يتم اختيار أي أصناف بعد. اضغط على الصنف المطلوب بالأعلى لإضافته.</div>';
-        totalEl.textContent = '0 ج.م';
-        submitBtn.disabled = true;
-        return;
-      }
-
-      let grandTotal = 0;
-      container.innerHTML = cart.map(c => {
-        grandTotal += c.totalPrice;
-        return `
-          <div class="cart-item">
-            <div class="cart-item-info">
-              <h4>${c.qty} × ${c.name}</h4>
-              <p>${c.addonsText}</p>
-            </div>
-            <div class="cart-item-actions">
-              <span class="cart-item-price">${c.totalPrice} ج.م</span>
-              <button type="button" class="remove-btn" onclick="removeCartItem(${c.id})">حذف</button>
-            </div>
-          </div>
-        `;
-      }).join('');
-
-      totalEl.textContent = `${grandTotal} ج.م`;
-      submitBtn.disabled = false;
-    }
-
-    async function saveOrderRemote(orderRecord) {
-      const savedOrders = JSON.parse(localStorage.getItem('mansour_orders') || '[]');
-      savedOrders.unshift(orderRecord);
-      localStorage.setItem('mansour_orders', JSON.stringify(savedOrders));
-
-      if (hasFirebaseConfig()) {
-        const res = await fetch(getOrdersEndpoint(), {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(orderRecord)
-        });
-        if (!res.ok) throw new Error('Firebase post failed');
-      }
-    }
-
-    document.getElementById('submitOrderBtn').addEventListener('click', async () => {
-      const nameInput = document.getElementById('customerName');
-      const nameError = document.getElementById('nameError');
-      const submitBtn = document.getElementById('submitOrderBtn');
-      const customerName = nameInput.value.trim();
-
-      if (!customerName) {
-        nameError.style.display = 'block';
-        nameInput.focus();
-        return;
-      }
-      nameError.style.display = 'none';
-
-      if (cart.length === 0) return;
-
-      submitBtn.disabled = true;
-      const total = cart.reduce((sum, item) => sum + item.totalPrice, 0);
-      const now = new Date();
-      const timeString = now.toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' });
-
-      const orderRecord = {
-        id: Math.floor(1000 + Math.random() * 9000),
-        createdAt: Date.now(),
-        customerName,
-        items: [...cart],
-        total,
-        time: timeString
-      };
-
-      try {
-        await saveOrderRemote(orderRecord);
-        showInvoice(orderRecord);
-      } catch (err) {
-        submitBtn.disabled = false;
-        alert('تعذر إرسال الطلب للسحابة، تأكد من إعدادات Firebase.');
-      }
-    });
-
-    function showInvoice(order) {
-      document.getElementById('orderView').style.display = 'none';
-      const successView = document.getElementById('successView');
-      const invoiceDetails = document.getElementById('invoiceDetails');
-
-      invoiceDetails.innerHTML = `
-        <div class="invoice-header">
-          <span><strong>العميل:</strong> ${order.customerName}</span>
-          <span><strong>رقم الطلب:</strong> #${order.id}</span>
-        </div>
-        ${order.items.map(item => `
-          <div class="invoice-line">
-            <div>
-              <strong>${item.qty} × ${item.name}</strong>
-              <div style="font-size:0.82rem; color:var(--muted);">${item.addonsText}</div>
-            </div>
-            <span>${item.totalPrice} ج.م</span>
-          </div>
-        `).join('')}
-        <div class="invoice-total">
-          <span>الإجمالي المطلوب</span>
-          <span>${order.total} ج.م</span>
-        </div>
-      `;
-
-      successView.style.display = 'block';
-    }
-
-    function resetOrder() {
-      cart = [];
-      document.getElementById('customerName').value = '';
-      document.getElementById('successView').style.display = 'none';
-      document.getElementById('orderView').style.display = 'block';
-      renderCart();
-    }
-
-    let lastTap = 0;
-    const brandTitle = document.getElementById('brandTitle');
-    brandTitle.addEventListener('dblclick', openPassModal);
-    brandTitle.addEventListener('touchend', (e) => {
-      const currentTime = new Date().getTime();
-      const tapLength = currentTime - lastTap;
-      if (tapLength < 400 && tapLength > 0) {
-        e.preventDefault();
-        openPassModal();
-      }
-      lastTap = currentTime;
-    });
-
-    function openPassModal() {
-      document.getElementById('adminPassInput').value = '';
-      document.getElementById('passError').style.display = 'none';
-      document.getElementById('passModal').style.display = 'flex';
-      document.getElementById('adminPassInput').focus();
-    }
-
-    function closePassModal() {
-      document.getElementById('passModal').style.display = 'none';
-    }
-
-    function verifyAdminPass() {
-      const val = document.getElementById('adminPassInput').value;
-      if (val === '1234') {
-        closePassModal();
-        openAdminPanel();
-      } else {
-        document.getElementById('passError').style.display = 'block';
-      }
-    }
-
-    document.getElementById('adminPassInput').addEventListener('keypress', (e) => {
-      if (e.key === 'Enter') verifyAdminPass();
-    });
-
-    function openAdminPanel() {
-      document.getElementById('orderView').style.display = 'none';
-      document.getElementById('successView').style.display = 'none';
-      document.getElementById('adminView').style.display = 'block';
-      startRealtimeAdminSync();
-    }
-
-    function closeAdmin() {
-      stopRealtimeAdminSync();
-      document.getElementById('adminView').style.display = 'none';
-      document.getElementById('orderView').style.display = 'block';
-    }
-
-    function stopRealtimeAdminSync() {
-      if (liveStream) {
-        liveStream.close();
-        liveStream = null;
-      }
-    }
-
-    async function fetchOrdersSnapshot() {
-      if (!hasFirebaseConfig()) {
-        liveOrders = JSON.parse(localStorage.getItem('mansour_orders') || '[]');
-        renderAdminOrders();
-        return;
-      }
-      const res = await fetch(getOrdersEndpoint());
-      const data = await res.json();
-      parseFirebaseOrders(data);
-    }
-
-    function parseFirebaseOrders(data) {
-      if (!data || typeof data !== 'object') {
-        liveOrders = [];
-      } else {
-        liveOrders = Object.entries(data)
-          .map(([firebaseKey, val]) => ({ ...val, firebaseKey }))
-          .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-      }
-      renderAdminOrders();
-    }
-
-    function startRealtimeAdminSync() {
-      stopRealtimeAdminSync();
-      fetchOrdersSnapshot().catch(() => {});
-
-      if (!hasFirebaseConfig()) return;
-
-      const streamUrl = `${getOrdersEndpoint()}?accept=text/event-stream`;
-      liveStream = new EventSource(streamUrl);
-      liveStream.addEventListener('put', () => {
-        fetchOrdersSnapshot().catch(() => {});
-      });
-      liveStream.addEventListener('patch', () => {
-        fetchOrdersSnapshot().catch(() => {});
-      });
-    }
-
-    function resolveMenuKey(item) {
-      if (item.menuId && MENU_ITEMS.some(m => m.id === item.menuId)) {
-        return item.menuId;
-      }
-      const n = item.name || '';
-      if (n.includes('فول')) return 'foul';
-      if (n.includes('طعمية')) return 'taamia';
-      if (n.includes('شيبسي')) return 'chips';
-      if (n.includes('صوابع')) return 'fries';
-      if (n.includes('مسقعة')) return 'moussaka';
-      return 'other';
-    }
-
-    function computeDetailedItemTotals(orders) {
-      const statsMap = {};
-      MENU_ITEMS.forEach(m => {
-        statsMap[m.id] = {
-          key: m.id,
-          label: m.shortLabel || m.name,
-          fullName: m.name,
-          totalQty: 0,
-          sadaQty: 0,
-          addonsQty: 0,
-          addonsBreakdown: {}
-        };
-      });
-
-      orders.forEach(order => {
-        (order.items || []).forEach(item => {
-          const qty = Number(item.qty) || 0;
-          if (qty <= 0) return;
-          const key = resolveMenuKey(item);
-          if (!statsMap[key]) return;
-
-          const entry = statsMap[key];
-          entry.totalQty += qty;
-
-          const rawAddons = (item.addonsText || '').trim();
-          const hasNoAddons = !rawAddons || rawAddons === 'بدون إضافات';
-          const parts = hasNoAddons
-            ? []
-            : rawAddons.split('+').map(s => s.trim()).filter(Boolean);
-
-          const isOnlySada = parts.length === 1 && parts[0] === 'سادة';
-
-          if (hasNoAddons || isOnlySada) {
-            entry.sadaQty += qty;
-          } else {
-            entry.addonsQty += qty;
-            const realAddons = parts.filter(p => p !== 'سادة');
-            const labelToShow = realAddons.length ? realAddons.join(' + ') : rawAddons;
-            entry.addonsBreakdown[labelToShow] = (entry.addonsBreakdown[labelToShow] || 0) + qty;
-          }
-        });
-      });
-
-      return Object.values(statsMap);
-    }
-
-    function selectAdminItem(key) {
-      selectedAdminItemKey = key;
-      renderAdminOrders();
-    }
-
-    function renderAdminOrders() {
-      const summaryEl = document.getElementById('itemsSummaryCard');
-      const list = document.getElementById('adminOrdersList');
-
-      const totals = computeDetailedItemTotals(liveOrders);
-      const activeDetail = totals.find(t => t.key === selectedAdminItemKey) || totals[0];
-
-      const addonEntries = activeDetail ? Object.entries(activeDetail.addonsBreakdown) : [];
-      const addonListHtml = addonEntries.length
-        ? `<ul class="detail-addons-list">${addonEntries.map(([name, cnt]) => `<li><span>${name}</span><span>${cnt}</span></li>`).join('')}</ul>`
-        : `<div style="font-size:0.86rem; color:var(--muted);">لا توجد إضافات مطلوبة على هذا الصنف حالياً.</div>`;
-
-      summaryEl.innerHTML = `
-        <div class="summary-title">إجمالي المطلوب من كل صنف (اضغط على أي صنف لمعرفة السادة والإضافات)</div>
-        <div class="summary-grid">
-          ${totals.map(t => `
-            <div class="summary-box ${t.key === activeDetail.key ? 'selected' : ''}" onclick="selectAdminItem('${t.key}')">
-              <span class="s-name">${t.label}</span>
-              <span class="s-count">${t.totalQty}</span>
-              <span class="s-hint">سادة: ${t.sadaQty} | إضافات: ${t.addonsQty}</span>
-            </div>
-          `).join('')}
-        </div>
-
-        ${activeDetail ? `
-          <div class="item-detail-panel" id="selectedItemDetail">
-            <div class="detail-head">
-              <span>تفاصيل: ${activeDetail.fullName}</span>
-              <span>الإجمالي: ${activeDetail.totalQty}</span>
-            </div>
-            <div class="detail-stats">
-              <span class="detail-stat-pill">سادة: ${activeDetail.sadaQty}</span>
-              <span class="detail-stat-pill">بالإضافات: ${activeDetail.addonsQty}</span>
-            </div>
-            <div style="font-size:0.86rem; font-weight:700; color:var(--muted); margin-bottom:6px;">الإضافات المطلوبة:</div>
-            ${addonListHtml}
-          </div>
-        ` : ''}
-      `;
-
-      if (!liveOrders.length) {
-        list.innerHTML = '<div class="cart-empty">لا توجد طلبات حتى الآن.</div>';
-        return;
-      }
-
-      list.innerHTML = liveOrders.map(order => `
-        <div class="order-card">
-          <div class="order-card-head">
-            <span>العميل: ${order.customerName || 'بدون اسم'} (#${order.id || ''})</span>
-            <span>${order.time || ''} — ${order.total || 0} ج.م</span>
-          </div>
-          ${(order.items || []).map(item => `
-            <div class="invoice-line">
-              <div>
-                <strong>${item.qty} × ${item.name}</strong>
-                <div style="font-size:0.82rem; color:var(--muted);">${item.addonsText || ''}</div>
-              </div>
-              <span>${item.totalPrice || 0} ج.م</span>
-            </div>
-          `).join('')}
-        </div>
-      `).join('');
-    }
-
-    async function clearAllOrders() {
-      localStorage.removeItem('mansour_orders');
-      if (hasFirebaseConfig()) {
-        await fetch(getOrdersEndpoint(), { method: 'DELETE' });
-      }
-      liveOrders = [];
-      renderAdminOrders();
-    }
-
-    renderMenu();
-    renderCart();
-  </script>
-</body>
-</html>
+      font-size: 0.9
