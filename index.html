@@ -147,6 +147,22 @@
       border-radius: 6px;
     }
 
+    .special-banner {
+      display: none;
+      background: #fff5f6;
+      border: 1px solid #f3c9d0;
+      color: #a12b42;
+      border-radius: 12px;
+      padding: 14px 18px;
+      margin-bottom: 14px;
+      text-align: center;
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      direction: ltr;
+      box-shadow: 0 3px 12px rgba(161, 43, 66, 0.08);
+    }
+
     /* شريط حالة فتح/قفل الطلبات */
     .status-banner {
       border-radius: 12px;
@@ -926,6 +942,8 @@
         <button type="button" class="switch-user-btn" onclick="openAuthView(true)">تغيير البيانات</button>
       </div>
 
+      <div id="specialMessageBanner" class="special-banner"></div>
+
       <div id="orderStatusBanner" class="status-banner locked"></div>
 
       <div class="menu-list" id="menuContainer"></div>
@@ -1211,6 +1229,11 @@
 
       document.getElementById('regNameError').style.display = 'none';
       document.getElementById('regPhoneError').style.display = 'none';
+      const specialBanner = document.getElementById('specialMessageBanner');
+      if (specialBanner) {
+        specialBanner.style.display = 'none';
+        specialBanner.textContent = '';
+      }
 
       if (prefill && currentUser) {
         document.getElementById('regName').value = currentUser.name;
@@ -1223,6 +1246,17 @@
       document.getElementById('currentUserName').textContent = currentUser.name;
       document.getElementById('currentUserPhone').textContent = currentUser.phone;
       document.getElementById('currentUserAdminBadge').style.display = isCurrentUserAdmin() ? 'inline-block' : 'none';
+
+      const specialBanner = document.getElementById('specialMessageBanner');
+      if (specialBanner) {
+        if (normalizePhone(currentUser.phone) === '01272735504') {
+          specialBanner.textContent = 'la mia secna metà ❤️';
+          specialBanner.style.display = 'block';
+        } else {
+          specialBanner.textContent = '';
+          specialBanner.style.display = 'none';
+        }
+      }
     }
 
     function updateOrderGateUI() {
